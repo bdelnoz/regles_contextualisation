@@ -1,3 +1,17 @@
+<!--
+DOCUMENT INFORMATION
+Document Name: _MODE_SOLO248_TERMINATOR.md
+Author: Bruno DELNOZ
+Project: SOLO AI Rules by NoXoZ
+Family: MODE TERMINATOR HAL 9000 (WOPR 2026)
+Version: SOLO248
+Date / Time: 2026-11-09 01:43:29 +01:00
+Status: VALIDÉ / ACTIF
+Origin: Extraction de CTX248 (numérotation et validations des règles existantes conservées)
+-->
+
+# SOLO — MODE TERMINATOR HAL 9000 (WOPR 2026) — SOLO248
+
 ## MODE 4. (V) (O 4) — TERMINATOR HAL 9000 (alias WOPR 2026)
 
 4.1. (V) (O 4.1) **Déclencheurs.**
@@ -32,3 +46,7 @@
 
 4.11. (V) (O 4.11) **Règle centrale.**
     **Mode Terminator HAL 9000 (alias WOPR 2026) = le chat est déclaré gravement défaillant ; le travail normal s’arrête, l’incident est préservé, et l’analyse fiable peut être transférée vers un chat sain plutôt que d’exiger du chat fautif qu’il se juge lui-même.**
+
+---
+
+# FIN DU DOCUMENT

@@ -1,3 +1,14 @@
+## Correctif de nommage des modes — 2026-11-09 01:53:19 +0100
+- Préfixes normalisés : `_MODE_SOLO248_`, `_MODE_SOLO249_` et `_MODE_SOLOLAST_` ; anciens alias obsolètes remplacés, liens RAW et références synchronisés. Aucun changement de règle ni de numéro de version.
+
+## CTX249 / SCRIPT428 / OP147 / CI011 / MODES — 2026-11-09 01:43:29 +01:00
+- Externalisation publique de cinq modes SOLO sous fichiers `_MODE_SOLOxxx_*.md` et aliases `_MODE_SOLOLAST_*.md`.
+- Mode musical SOLO249 : règles 6.33, 6.34 et 6.35 validées, y compris Styles autonome pour tous les aisongmaker.
+- CTX249 : modes 3, 7 et 8 internes conservés ; nouvelle règle de routage RAW des modes externes.
+- OP147 : validation GO de l’utilisateur, contrôle de périmètre et vérifications de package.
+- CI011 : huit URLs RAW directes, CTX auto uniquement, anti-RELOAD.
+- Un README versionné et un CHANGELOG stable par mode dans `.docs/` ; historique conservé ; GitHub READ ONLY.
+
 ## 2026-10-24 23:32:38 +02:00 — OP146 / FULL REPOSITORY
 - Nouveau format complet avec archive `regles_contextualisation.zip` à la racine et preservation de `.docs/` et `.private/`.
 - Baseline CTX248 / SCRIPT428 / OP146 / CI010.

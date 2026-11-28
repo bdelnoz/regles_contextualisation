@@ -1,3 +1,16 @@
+<!--
+DOCUMENT INFORMATION
+Document Name: _MODE_SOLO248_CREATION_IMAGES_VIDEOS.md
+Author: Bruno DELNOZ
+Project: SOLO AI Rules by NoXoZ
+Family: MODE CRÉATION IMAGES/VIDÉOS
+Version: SOLO248
+Date / Time: 2026-11-09 01:43:29 +01:00
+Status: VALIDÉ / ACTIF
+Origin: Extraction de CTX248 (numérotation et validations des règles existantes conservées)
+-->
+
+# SOLO — MODE CRÉATION IMAGES/VIDÉOS — SOLO248
 
 ## MODE 5. (V) (O 5) — CRÉATION D’IMAGE ET/OU DE VIDÉO
 
@@ -75,3 +88,7 @@
 
 5.25. (V) (O 5.25) **Règle centrale.**
     **Mode Création d’Image et/ou de Vidéo = workflow créatif flexible ; chaque génération doit être explicitement demandée ; aucune génération ne se prolonge automatiquement au tour suivant ; les spécifications validées sont préservées tant que l’utilisateur ne les change pas ; le GO final est réservé à la génération finale.**
+
+---
+
+# FIN DU DOCUMENT

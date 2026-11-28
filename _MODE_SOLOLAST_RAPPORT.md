@@ -1,3 +1,16 @@
+<!--
+DOCUMENT INFORMATION
+Document Name: _MODE_SOLO248_RAPPORT.md
+Author: Bruno DELNOZ
+Project: SOLO AI Rules by NoXoZ
+Family: MODE RAPPORT
+Version: SOLO248
+Date / Time: 2026-11-09 01:43:29 +01:00
+Status: VALIDÉ / ACTIF
+Origin: Extraction de CTX248 (numérotation et validations des règles existantes conservées)
+-->
+
+# SOLO — MODE RAPPORT — SOLO248
 
 ## MODE 2. (V) (O 2) — RAPPORT
 
@@ -82,3 +95,6 @@
 2.27. (V) (O 2.27) **Règle centrale.**
     **Mode Rapport = investigation read-only, un bloc terminal Zsh copy/paste, aucun script externe ni mot de passe interactif, Markdown horodaté sous `/tmp`, ouverture Kate, ZIP seulement si nécessaire, aucune correction automatique, analyse des anomalies et pistes.**
 
+---
+
+# FIN DU DOCUMENT

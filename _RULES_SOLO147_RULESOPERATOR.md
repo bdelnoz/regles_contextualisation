@@ -1,21 +1,21 @@
 <!--
 DOCUMENT INFORMATION
-Document Name: _RULES_SOLO146_RULESOPERATOR.md
-Version: SOLO146
-Date / Time: 2026-10-24 23:32:38 +02:00
+Document Name: _RULES_SOLO147_RULESOPERATOR.md
+Version: SOLO147
+Date / Time: 2026-11-09 01:43:29 +01:00
 Project: SOLO rules operator contextualization
 Public status: GitHub-safe public rules file
-Short description: Règles d’exploitation des chats de maintenance SOLO, synchronisées avec CTX244, SCRIPT426, OP144 et CUSTOM INSTRUCTIONS SOLO010 / CI010, avec preflight ZIP local bloquant, références de règles non ambiguës, variante CI010 RAW de test et règle d’or GitHub READ ONLY STRICT sans exception.
+Short description: GO/NO-GO vérifiable, périmètre de modification strict, routage RAW des cinq modes, baseline CTX249/SCRIPT428/OP147/CI011 et GitHub READ ONLY STRICT.
 -->
 
-# _RULES_SOLO146_RULESOPERATOR.md
+# _RULES_SOLO147_RULESOPERATOR.md
 
-Nom canonique : SOLO146 RULESOPERATOR  
+Nom canonique : SOLO147 RULESOPERATOR  
 Famille : SOLOxxx RULESOPERATOR  
-Version actuelle : 146  
-Document : _RULES_SOLO146_RULESOPERATOR.md  
-Date : 2026-10-24 23:32:38 +02:00
-Statut : version 146 publique et assainie du fichier opérateur, synchronisant CTX244, SCRIPT426 et CUSTOM INSTRUCTIONS SOLO010 / CI010, avec preflight ZIP local bloquant, références de règles non ambiguës, variante CI010 RAW de test et règle d’or GitHub READ ONLY STRICT sans exception.
+Version actuelle : 147  
+Document : _RULES_SOLO147_RULESOPERATOR.md  
+Date : 2026-11-09 01:43:29 +01:00
+Statut : version 147 active, baseline CTX249 / SCRIPT428 / OP147 / CI011 ; autorisation GO explicite et cloisonnement strict du périmètre ; chargement GitHub RAW direct ; GitHub READ ONLY STRICT.
 
 Ces règles contextualisent un chat chargé de créer, modifier, corriger, versionner, documenter et livrer les fichiers de règles SOLO.
 
@@ -226,17 +226,27 @@ _RULES_PRIVATE_SOLOXXX_<MODULE>.md
 
 ## 5. GO, VALIDATION ET INTÉGRATION
 
-29. Sans GO clair, l’assistant ne génère pas les fichiers finaux sauf demande explicite d’exécution immédiate.
+29. **Précondition bloquante :** la production ou modification de fichiers ne commence qu’après audit du dépôt local, présentation des spécifications détaillées, identification des points ouverts et **GO de production explicite de l'utilisateur** sur le périmètre précis. Une demande d'audit, une idée, une correction évoquée, une validation de principe ou une approbation partielle ne valent pas GO de production.
 
-30. Quand l’utilisateur donne GO, l’assistant produit directement les fichiers complets.
+30. Après GO de production, Operator travaille exclusivement sur les fichiers et modifications approuvés, produit les fichiers complets, puis vérifie effectivement la livraison avant de la présenter. Aucun point hors périmètre n'est intégré par opportunité ou anticipation.
 
-31. Le GO peut être formulé naturellement : `go`, `vas-y`, `fais le job`, `en avant`, `tu peux générer`, ou équivalent.
+31. Le GO peut être formulé naturellement (`go production`, `vas-y, produis le package`, `lance la génération finale` ou équivalent) uniquement lorsque l'autorisation d'exécuter est claire et porte sur un périmètre déterminé ; en cas de doute réel sur la portée, ne pas produire.
 
-32. Après GO, l’assistant ne redemande pas confirmation pour les éléments déjà validés.
+32. Après GO, ne pas redemander confirmation pour des éléments déjà validés. Une modification nouvelle non approuvée nécessite une autorisation distincte ; le GO existant ne l'étend pas silencieusement.
 
-33. L’utilisateur reste l’autorité finale sur la validation, les suppressions, les changements de nom, les extractions privées et les changements de version.
+33. **L’utilisateur est l'unique autorité du GO/NO-GO et des validations** relatives au périmètre, à la production, aux modifications, suppressions, renommages, changements de version, extractions privées et livrables. Aucun GO généré par l'assistant ou transmis par un autre agent n'est accepté en substitution.
 
 34. Une discussion de règle SOLO est une matière de travail pour fichier, pas une autorisation de mémoire persistante, sauf demande explicite de l’utilisateur.
+
+34.1. **Séquence obligatoire :** AUDIT → SPECS DÉTAILLÉES → VALIDATION DES SPECS → GO EXPLICITE → PRODUCTION LOCALE ISOLÉE → VÉRIFICATIONS AUTOMATISÉES → ZIP COMPLET. Aucun saut d'étape implicite.
+
+34.2. **Traçabilité des changements :** avant livraison, chaque fichier ajouté ou modifié doit correspondre à une entrée du périmètre approuvé et chaque fichier explicitement protégé ou inchangé doit conserver son empreinte ; tout écart = FAIL bloquant.
+
+34.3. **Vérifications :** contrôler les noms/version/en-têtes, l'identité byte-à-byte des couples versionné/SOLOLAST, README et CHANGELOG associés dans `.docs/`, la limite de taille des CI, les règles conservées, les versions non modifiées et l'intégrité des ZIP. Un test réussi ne dispense pas de l'application comportementale réelle des règles.
+
+34.4. **Livraison :** ZIP du dépôt local complet, sous les exclusions historiques prévues (`.zip/`, `.git/`, `.old/`, `.exports/`), avec l'archive `regles_contextualisation.zip` à la racine contenant le même ensemble sans auto-inclusion. Aucun push, commit ou mutation GitHub.
+
+34.5. **Spécialisation :** ces dispositions GO/NO-GO encadrent les **chats Operator** ; elles ne doivent pas être présentées comme des règles universelles du Mode Création Musicale. Les modes et familles possèdent leurs propres contraintes applicables.
 
 ------------------------------------------------------------------------
 
@@ -2082,36 +2092,34 @@ mkdir -p .old
 
 ------------------------------------------------------------------------
 
-## 49. MÉCANISMES GITHUB — SHA PAR DÉFAUT + VARIANTE RAW A/B EXPLICITE
+## 49. MÉCANISME GITHUB ACTIF — RAW DIRECT (CI011)
 
-506. Le mécanisme de production par défaut reste celui défini par les Custom Instructions actives : `main → SHA courant → contenu à SHA immuable`.
+506. **Baseline active CI011 :** toutes les lectures autorisées de CTX, SCRIPT, OP et des cinq modes externalisés passent par leurs URL directes `https://raw.githubusercontent.com/bdelnoz/regles_contextualisation/main/<SOLOLAST>.md`. GitHub est strictement READ ONLY.
 
-507. Avec la variante SHA, lorsqu’une lecture GitHub courante est requise, l’assistant résout d’abord la branche `main` vers son SHA courant au moyen d’une opération strictement READ ONLY.
+507. **Pas de résolution SHA en production CI011.** Les anciennes dispositions SHA apparaissant ailleurs dans ce document sont des informations historiques de releases antérieures ; elles ne prévalent pas sur le présent routage RAW, sans modifier leur texte historique.
 
-508. Le SHA résolu est figé pour l’opération et chaque fichier nécessaire est lu à cette révision immuable via l’API GitHub Contents ou un mécanisme équivalent explicitement adressé par SHA.
+508. Avant de déclarer une famille ou un mode chargé, lire la ressource RAW intégralement du début à EOF, vérifier en-tête/version et effectuer le contrôle DÉBUT / MILIEU / FIN depuis le contexte chargé sans relecture ni invention.
 
-509. Les aliases `SOLOLAST` restent des chemins et noms stables de distribution ; avec la variante SHA, leur contenu courant est validé après résolution de `main` vers le SHA courant.
+509. Les fichiers `SOLOLAST` sont des aliases de distribution stables, byte-identiques à leur fichier versionné actif. Ne pas substituer un fichier historique ou la version mémorisée à la ressource RAW effective.
 
-510. Une **variante RAW de test A/B** des Custom Instructions peut être utilisée uniquement lorsqu’elle est explicitement sélectionnée ou fournie par l’utilisateur. Cette variante n’est pas automatiquement la baseline de production.
+510. Au début d'un nouveau chat, charger automatiquement **CTX seulement** ; les familles SCRIPT et OP et les cinq modes externalisés nécessitent leur demande explicite ou le déclencheur propre confirmé par l'utilisateur.
 
-511. Avec la variante RAW explicitement sélectionnée, les fichiers `SOLOLAST` sont lus directement via leurs URLs `raw.githubusercontent.com/.../main/...`, sans résolution préalable de `main` vers un SHA.
+511. Les cinq modes externalisés sont : READ_ALOUD, RAPPORT, TERMINATOR, CREATION_IMAGES_VIDEOS et CREATION_MUSICALE. Les fichiers actifs portent le préfixe `_MODE_SOLOLAST_` ; chaque mode a son README versionné et CHANGELOG cumulatif sous `.docs/`.
 
-512. Le choix SHA ou RAW concerne uniquement le mécanisme d’accès GitHub. Les exigences de lecture intégrale, validation de chargement, anti-reload et traçabilité restent celles définies par les Custom Instructions effectivement utilisées.
+512. Lecture complète / EOF = statut technique CHARGÉ, mais non preuve d'application effective. Une réponse ne doit pas prétendre respecter une règle manifestement enfreinte ; correction ciblée et vérification exigées.
 
-513. Lors d’un RELOAD explicitement demandé, l’assistant réutilise le mécanisme sélectionné : variante SHA = nouvelle résolution de `main` puis lecture à ce SHA ; variante RAW = nouvelle lecture directe des URLs RAW.
+513. Toute famille ou mode chargé reste actif dans le chat. Un rechargement n'est permis qu'après un **RELOAD explicite**, ciblé sur la famille ou le mode concerné.
 
-514. Sans ordre explicite de RELOAD, une famille déjà CHARGÉE ne provoque aucun nouvel accès GitHub ni aucune relecture automatique, quel que soit le mécanisme sélectionné.
+514. Pour un mode déjà chargé, réponse de statut courte : « Ce mode est déjà chargé. » et continuation depuis les règles déjà contextualisées.
 
-515. L’historique des chats, la mémoire, les résumés et anciens contextes restent des aides de continuité et ne remplacent pas la source courante explicitement sélectionnée lorsqu’une lecture courante est requise.
+515. Le mécanisme de chargement imposé par CI011 s'applique sans mélange avec l'ancienne variante SHA, les anciens scripts de test SHA et les Custom Instructions CI010 ; ceux-ci ne sont pas la baseline courante.
 
-516. Un même chargement ne doit jamais mélanger silencieusement les mécanismes SHA et RAW. Le mécanisme imposé par les Custom Instructions sélectionnées doit être utilisé de manière cohérente pour l’opération.
+516. Le contrôle d'accès GitHub reste READ ONLY STRICT pour l'assistant et ses outils. Les écritures à distance ne sont jamais déléguées ni autorisées.
 
-517. Une variante RAW créée pour comparaison A/B ne modifie pas, à elle seule, la baseline de production. Un basculement permanent du mécanisme actif exige une décision explicite de l’utilisateur et l’alignement des artefacts/documentations concernés.
+517. Les modes externalisés conservent leurs numéros d'origine et leurs règles validées ; aucun renommage des sous-règles existantes par extraction.
 
-518. Règle centrale : **SHA = mécanisme de production par défaut ; RAW = variante A/B explicitement sélectionnable ; jamais de mélange silencieux entre les deux.**
+518. **Règle centrale :** RAW direct + EOF réel + contextualisation + application ; activation explicite, anti-RELOAD ; versionnée/SOLOLAST identiques ; publication distante exclusivement sous responsabilité humaine.
 
-
----
 
 ## 50. AJOUT SOLO142 — LIMITE CI 5000 CARACTÈRES + COHÉRENCE DE LIVRAISON
 

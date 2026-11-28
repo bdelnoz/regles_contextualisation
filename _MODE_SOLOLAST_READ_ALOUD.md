@@ -1,3 +1,16 @@
+<!--
+DOCUMENT INFORMATION
+Document Name: _MODE_SOLO248_READ_ALOUD.md
+Author: Bruno DELNOZ
+Project: SOLO AI Rules by NoXoZ
+Family: MODE READ ALOUD
+Version: SOLO248
+Date / Time: 2026-11-09 01:43:29 +01:00
+Status: VALIDÉ / ACTIF
+Origin: Extraction de CTX248 (numérotation et validations des règles existantes conservées)
+-->
+
+# SOLO — MODE READ ALOUD — SOLO248
 
 ## MODE 1. (V) (O 1) — READ ALOUD
 
@@ -81,3 +94,7 @@
 
 1.27. (V) (O 1.27) **Règle centrale.**
     **Read Aloud = contenu intégral conservé, profondeur conservée, précision conservée, complexité conservée, technicité conservée, longueur déterminée par le besoin, forme adaptée à la lecture vocale. Toute perte de contenu provoquée uniquement par le Mode Read Aloud est interdite.**
+
+---
+
+# FIN DU DOCUMENT
