@@ -1,63 +1,54 @@
+<!--
+DOCUMENT INFORMATION
+Document Name: README.md
+Author: Bruno DELNOZ
+Email: bruno.delnoz@protonmail.com
+Project: SOLO AI Rules by NoXoZ
+Family: REPOSITORY
+Version: CTX260 / SCRIPT430 / OP150 / CI014
+Date / Time: 2026-12-02 05:40:58 +01:00
+Status: LOCAL / NON PUBLIABLE SANS CONTRÔLE
+-->
+
 # SOLO Rules — Système de règles contextualisées
 
-> **Baseline active : CTX249 / SCRIPT428 / OP147 / CI011**  
-> Dernière publication locale préparée : 2026-11-09 01:43:29 +01:00
+> **Baseline locale active : CTX260 / SCRIPT430 / OP150 / CI014 / TODO004**  
+> Livraison locale : 2026-12-02 05:40:58 +01:00
 
-SOLO rassemble des règles versionnées, des modes spécialisés et des instructions de chargement pour stabiliser le comportement de ChatGPT. Ce dépôt contient des fichiers publics à la racine et des éléments de travail locaux hors Git, protégés par `.gitignore`.
+**ATTENTION — LOCAL UNIQUEMENT :** CTX260 et CI014 (versions et alias) contiennent l'identité professionnelle complète demandée pour l'usage local. Ne pas publier ces fichiers ni le FULL REPOSITORY sans accord distinct sur la diffusion ; `.gitignore` est conservé tel quel et n'exclut pas automatiquement les fichiers racine. GitHub demeure STRICTEMENT READ ONLY pour l'assistant et ses outils.
 
-## Fonctionnement
+## Fonctionnement actuel
 
-1. Les Custom Instructions du compte ChatGPT utilisent le contenu de `_CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md` (CI011).
-2. Au premier message d'un nouveau chat, CTX est chargé depuis son URL GitHub **RAW** `SOLOLAST`, avec lecture intégrale jusqu'à EOF.
-3. SCRIPT et OP sont chargés uniquement à la demande explicite de l'utilisateur.
-4. Les cinq modes externalisés sont chargés et appliqués uniquement après activation explicite ou confirmation d'un déclencheur prévu.
-5. Chaque lecture réelle complète est suivie d'un contrôle DÉBUT / MILIEU / FIN sans relecture. Ce contrôle ne dispense pas de l'application réelle des règles.
-6. Une famille ou un mode déjà chargé reste actif dans le chat ; un RELOAD explicite est nécessaire pour relire sa source.
+1. Copier les Custom Instructions CI014 dans les paramètres du compte : socle comportemental autonome, aucune récupération de règles à l'ouverture d'un chat.
+2. L'utilisateur choisit et injecte le texte intégral du référentiel souhaité dans le chat, de préférence via Ctrl + Shift + V. Les consultations externes sont réservées aux audits et vérifications techniques ; elles ne constituent pas une activation.
+3. CTX260 est monolithique : les dix modes sont contextualisés avec CTX et activés seulement selon leurs déclencheurs propres. Aucun fichier MODE autonome ni routage externe n'est actif.
+4. SCRIPT430 et OP150 sont injectés selon le besoin explicite. Confirmer la famille et la version effectivement injectées ; aucune procédure de restitution ni récupération automatique. Les annexes de maintenance ne constituent pas une activation.
+5. Les alias SOLOLAST sont des copies exactes des versions actives. Les anciennes versions et la documentation des modes retirés sont archivées localement à plat dans `.old/` par l'utilisateur.
 
-**GitHub reste READ ONLY pour l'assistant et ses outils.** Toute écriture distante relève exclusivement de l'utilisateur.
-
-## Familles publiques principales
+## Familles actives
 
 | Famille | Versionnée | Alias actif |
 |---|---|---|
-| CTX249 | `_RULES_SOLO249_CONTEXTUALISATION.md` | `_RULES_SOLOLAST_CONTEXTUALISATION.md` |
-| SCRIPT428 | `_RULES_SOLO428_SCRIPTING.md` | `_RULES_SOLOLAST_SCRIPTING.md` |
-| OP147 | `_RULES_SOLO147_RULESOPERATOR.md` | `_RULES_SOLOLAST_RULESOPERATOR.md` |
-| CI011 | `_CUSTINST_SOLO011_CUSTOM_INSTRUCTIONS.md` | `_CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md` |
+| CTX260 | `_RULES_SOLO260_CONTEXTUALISATION.md` | `_RULES_SOLOLAST_CONTEXTUALISATION.md` |
+| SCRIPT430 | `_RULES_SOLO430_SCRIPTING.md` | `_RULES_SOLOLAST_SCRIPTING.md` |
+| OP150 | `_RULES_SOLO150_RULESOPERATOR.md` | `_RULES_SOLOLAST_RULESOPERATOR.md` |
+| CI014 | `_CUSTINST_SOLO014_CUSTOM_INSTRUCTIONS.md` | `_CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md` |
+| TODO004 | `TODO_004.md` | — |
 
-## Modes autonomes
+## CTX monolithique
 
-| Mode | Versionnée | Alias actif |
-|---|---|---|
-| Read Aloud | `_MODE_SOLO248_READ_ALOUD.md` | `_MODE_SOLOLAST_READ_ALOUD.md` |
-| Rapport | `_MODE_SOLO248_RAPPORT.md` | `_MODE_SOLOLAST_RAPPORT.md` |
-| Terminator | `_MODE_SOLO248_TERMINATOR.md` | `_MODE_SOLOLAST_TERMINATOR.md` |
-| Création Images/Vidéos | `_MODE_SOLO248_CREATION_IMAGES_VIDEOS.md` | `_MODE_SOLOLAST_CREATION_IMAGES_VIDEOS.md` |
-| Création Musicale | `_MODE_SOLO249_CREATION_MUSICALE.md` | `_MODE_SOLOLAST_CREATION_MUSICALE.md` |
+Les modes 1 à 10 sont : Read Aloud, Rapport, Urgence Opérationnelle, Terminator HAL 9000, Création d'Images/Vidéos, Création Musicale, Cool, Vocal, Bug Reporting, Conversation. La famille Conversation autonome est retirée. CTX27 conserve les 63 exigences PDF ; CTX28 centralise les conventions bureautiques, CTX29 le TODO global, CTX30 les SPECS. SCRIPT430 garde les obligations techniques et les redondances compatibles ; CTX prévaut pour les conventions générales. Les trois PDF techniques ne sont pas intégrés dans cette release.
 
-CTX conserve directement les **modes 3 (Urgence opérationnelle), 7 (Cool) et 8 (Vocal)**. Les modes externalisés conservent leur numérotation initiale. Le mode musical SOLO249 ajoute les règles **6.33, 6.34 et 6.35**.
+L'externalisation des modes n'a pas résolu le problème d'application observé ; le passage au texte brut est motivé par les premiers résultats utilisateur, pas par une preuve de conformité systématique. Le plan de test CTX248 et sa spécification sont conservés comme références historiques, pas comme plans CTX260 actifs.
 
-Chaque mode possède son `README_SOLOxxx_MODE_<NOM>.md` versionné et son `CHANGELOG_MODE_<NOM>.md` cumulatif dans `.docs/`.
+## Documentation et structure
 
-## Documentation et structure du dépôt
+- `README.md` : baseline et usage ; `CHANGELOG.md` : historique cumulatif du dépôt.
+- `.docs/` : README versionnés, CHANGELOG maîtres et documents locaux de release ; `.private/` : règles locales privées, ne jamais publier.
+- `.old/` : archives locales à plat ; `.zip/`, `.exports/` : archives et exports locaux ; exclusions historiques inchangées.
+- `TODO_004.md` : tâches ouvertes, structure SHORT / DETAILS ; versionnement autonome.
+- `.gitignore` : préservé. Les fichiers racine contenant l'identité nécessitent une décision de publication séparée.
 
-- `README.md` : introduction publique et baseline actuelle.
-- `CHANGELOG.md` : changelog public du dépôt, cumulatif.
-- `.docs/` : README versionnés et CHANGELOG cumulés locaux, ignorés par Git.
-- `.private/` : règles locales privées, ignorées par Git ; ne jamais publier.
-- `.zip/` : ZIP locaux ; `.old/` : archives gérées manuellement ; `.exports/` : exports. Dossiers locaux ignorés par Git.
-- `.gitignore` : règles de protection existantes inchangées.
+## Production Operator
 
-Les fichiers `SOLOLAST` sont des **copies exactes** de leur version active ; leur chemin RAW reste stable lors des nouvelles versions. Les anciennes versions restent disponibles localement pour archivage manuel. Les ZIP de livraison Operator sont des artefacts **locaux complets** et peuvent inclure `.private/` : **ne jamais publier ces ZIP sur GitHub**.
-
-## Production et validation Operator
-
-Operator intervient pour les modifications des règles et de la documentation. Séquence stricte : **audit → spécifications → validation → GO explicite → production locale isolée → contrôles de conformité → ZIP complet**. Une approbation de principe n'autorise pas une modification non demandée. L'utilisateur reste le seul maître des versions publiées.
-
-## Reproduire le dispositif
-
-1. Héberger ses fichiers versionnés et les aliases `SOLOLAST` sur un dépôt accessible en lecture.
-2. Rédiger des Custom Instructions courtes listant explicitement les URLs RAW et les conditions de chargement.
-3. Conserver un fichier versionné et un alias byte-identique par famille et par mode.
-4. Assurer la lecture intégrale EOF, un contrôle de restitution et une application vérifiée.
-5. Maintenir des README et CHANGELOG séparés pour chaque famille et chaque mode.
+Audit → spécifications → validation → GO explicite → production isolée → contrôles → ZIP complet. Le ZIP extérieur est extractible à la racine ; il contient `regles_contextualisation.zip`, copie des mêmes fichiers sans auto-inclusion. Les deux archives excluent `.old/`, `.zip/`, `.git/`, `.exports/` ; aucune mutation GitHub. Les commandes locales d'archivage sont affichées directement dans la réponse finale, avec rapport visuel de chaque déplacement, sans écrasement. Le ZIP interne sert de source de maintenance pour un nouveau chat Operator ; l’activation des règles demeure une injection explicite en texte brut. OP150 contient le MODE TESTING PLAN générique (§53), activable sur demande pour toute famille et version.

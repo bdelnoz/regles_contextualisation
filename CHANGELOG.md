@@ -1,3 +1,34 @@
+<!--
+DOCUMENT INFORMATION
+Document Name: CHANGELOG.md
+Author: Bruno DELNOZ
+Email: bruno.delnoz@protonmail.com
+Project: SOLO AI Rules by NoXoZ
+Family: REPOSITORY
+Version: CTX260 / SCRIPT430 / OP150 / CI014 / TODO004
+Date / Time: 2026-12-02 05:40:58 +01:00
+Status: LOCAL / ACTIF
+-->
+
+## CTX260 / SCRIPT430 / OP150 / CI014 / TODO004 — 2026-12-02 05:40:58 +01:00
+1. CTX260 : ajout Bug Reporting et Conversation (fusion de CONVERSATION004), TODO global, conventions bureautiques, SPECS, numbering. PDF27 et modes 1–8 inchangés. Titrage centralisé en CTX0.4 ; retrait famille Conversation et documentation active, historique à archiver.
+2. SCRIPT430 : SPECS et priorité CTX sur conventions documentaires générales ; règles techniques préservées. Trois PDF techniques hors périmètre.
+3. OP150 : mode Testing Plan générique intégral, archivage visuel directement copiable, TODO et cohérence ZIP interne. CI014 : SPECS.
+4. TODO004 : Conversation et Bug Reporting réalisés ; Extension et déduplication PDF annulées par l'utilisateur. Structure SHORT / DETAILS ; aucun objectif de zéro tâche.
+5. Livraison locale uniquement ; tests comportementaux indépendants non exécutés. Anciennes versions et CHANGELOG Conversation préservés par archivage local.
+
+
+## CTX253 / SCRIPT429 / OP149 / CI013 / CONVERSATION004 / TODO003 — 2026-12-02 04:54:19 +01:00
+- Réconciliation depuis le FULL REPOSITORY livré à 04:36:27 CET. CTX253 applique le delta CTX252 ; OP149 fusionne les corrections d’injection avec les protections locales et les huit modes internes ; SCRIPT429 adapte les clauses de contextualisation héritées de SCRIPT428.
+- CI013 : référence PDF rendue stable et distinction injection/annexe. Les 63 exigences PDF et la palette A2 sont inchangées. README, alias, CHANGELOG et TODO003 synchronisés.
+- Livraison locale uniquement ; aucune écriture distante. Les tests comportementaux restent à exécuter.
+
+## CTX251 / SCRIPT428 / OP148 / CI012 / CONVERSATION004 / TODO002 — 2026-12-02 04:36:27 +01:00
+- CTX250 a réuni les huit modes ; CTX251 conserve cette architecture, renforce 16, ajoute 25 (NOK), 26 (langue), 27 (PDF : 63 exigences) et adapte 0.7 à l'injection manuelle.
+- CI012 : socle autonome, suppression du bootstrap et du routage RAW ; non-régression scripting/tests avec exception browser ; identité et synthèse PDF. OP148 : gouvernance correspondante, archivage plat sans écrasement et distinction livraison locale/publication.
+- Modes autonomes et documentation spécifique retirés du package actif ; historique à archiver localement. README/CHANGELOG et alias alignés, TODO002 actualisé ; SCRIPT428, CONVERSATION004 et fichiers privés préservés.
+- Livraison locale seulement ; CTX/CI avec identité non publiables sans accord distinct. Aucune écriture GitHub.
+
 ## Correctif de nommage des modes — 2026-11-09 01:53:19 +0100
 - Préfixes normalisés : `_MODE_SOLO248_`, `_MODE_SOLO249_` et `_MODE_SOLOLAST_` ; anciens alias obsolètes remplacés, liens RAW et références synchronisés. Aucun changement de règle ni de numéro de version.
 
