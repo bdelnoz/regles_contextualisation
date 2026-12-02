@@ -1,21 +1,21 @@
 <!--
 DOCUMENT INFORMATION
-Document Name: _RULES_SOLO150_RULESOPERATOR.md
-Version: SOLO150
-Date / Time: 2026-12-02 05:40:58 +01:00
+Document Name: _RULES_SOLO153_RULESOPERATOR.md
+Version: SOLO153
+Date / Time: 2026-12-02 09:53:53 +01:00
 Project: SOLO rules operator contextualization
 Public status: règle Operator générique ; livraison locale ; CTX/CI contenant les coordonnées non publiables sans accord distinct
-Short description: GO/NO-GO vérifiable, périmètre de modification strict, CTX monolithique et injection manuelle, baseline CTX260/SCRIPT430/OP150/CI014 et GitHub READ ONLY STRICT.
+Short description: GO/NO-GO vérifiable, périmètre de modification strict, CTX monolithique et injection manuelle, baseline CTX260/SCRIPT430/OP153/CI015 et GitHub READ ONLY STRICT.
 -->
 
-# _RULES_SOLO150_RULESOPERATOR.md
+# _RULES_SOLO153_RULESOPERATOR.md
 
-Nom canonique : SOLO150 RULESOPERATOR  
+Nom canonique : SOLO153 RULESOPERATOR  
 Famille : SOLOxxx RULESOPERATOR  
-Version actuelle : 150  
-Document : _RULES_SOLO150_RULESOPERATOR.md  
-Date : 2026-12-02 05:40:58 +01:00
-Statut : version 150 active, baseline CTX260 / SCRIPT430 / OP150 / CI014 ; autorisation GO explicite et cloisonnement strict du périmètre ; injection manuelle sans bootstrap ; GitHub READ ONLY STRICT.
+Version actuelle : 153  
+Document : _RULES_SOLO153_RULESOPERATOR.md  
+Date : 2026-12-02 09:53:53 +01:00
+Statut : version 153 active, baseline CTX260 / SCRIPT430 / OP153 / CI015 ; autorisation GO explicite et cloisonnement strict du périmètre ; injection manuelle sans bootstrap ; GitHub READ ONLY STRICT.
 
 Ces règles contextualisent un chat chargé de créer, modifier, corriger, versionner, documenter et livrer les fichiers de règles SOLO.
 
@@ -57,6 +57,8 @@ L’assistant peut préparer localement les fichiers, patches, commandes, conten
 **0.0.6. Refus explicite du ZIP.** Si l’utilisateur refuse explicitement de fournir le ZIP local complet, Operator doit annoncer que son périmètre est limité aux fichiers publics réellement accessibles ou aux fichiers explicitement fournis dans le chat. Dans ce mode limité, il ne doit jamais prétendre connaître, préserver ou modifier les fichiers locaux absents.
 
 **0.0.7. Acquisition, pas injection.** La fourniture du ZIP local est l’acquisition de la base de travail du repository. Elle ne constitue pas une injection ni un reload des RULES déjà actives.
+
+**0.0.8. Base de développement obligatoire.** Toute nouvelle release SOLO doit être développée exclusivement à partir du dernier ZIP complet du repository local fourni par l’utilisateur. Ce ZIP est le MASTER de production ; aucun dépôt GitHub distant, même plus récent, ne peut s’y substituer. Si une nouvelle base locale est annoncée, vérifier le ZIP correspondant avant production. Le mode limité de 0.0.6 n’autorise pas une release complète. Ne jamais fusionner automatiquement des différences distantes.
 
 **RÈGLE CENTRALE : OPERATOR INJECTÉ ET ACTIF → PREFLIGHT ZIP LOCAL → SOURCE DE VÉRITÉ VALIDÉE → SEULEMENT ENSUITE TRAVAIL OPERATOR.**
 
@@ -241,7 +243,7 @@ _RULES_PRIVATE_SOLOXXX_<MODULE>.md
 
 34.3. **Vérifications :** contrôler les noms/version/en-têtes, l'identité byte-à-byte des couples versionné/SOLOLAST, README et CHANGELOG associés dans `.docs/`, la limite de taille des CI, les règles conservées, les versions non modifiées et l'intégrité des ZIP. Un test réussi ne dispense pas de l'application comportementale réelle des règles.
 
-34.4. **Livraison :** ZIP du dépôt local complet, sous les exclusions historiques prévues (`.zip/`, `.git/`, `.old/`, `.exports/`), avec l'archive `regles_contextualisation.zip` à la racine contenant le même ensemble sans auto-inclusion. Aucun push, commit ou mutation GitHub.
+34.4. **Livraison :** ZIP du dépôt local complet, sous les exclusions historiques prévues (`.zip/`, `.git/`, `.old/`, `.exports/`), avec le ZIP interne versionné défini en 130.1 à la racine contenant le même ensemble sans auto-inclusion. Aucun push, commit ou mutation GitHub.
 
 34.5. **Spécialisation :** ces dispositions GO/NO-GO encadrent les **chats Operator** ; elles ne doivent pas être présentées comme des règles universelles du Mode Création Musicale. Les modes et familles possèdent leurs propres contraintes applicables.
 
@@ -663,15 +665,19 @@ _RULES_PRIVATE_*
 
 128. Cette exception ne modifie pas le stockage local des archives hors livraison FULL REPOSITORY.
 
-129. Le ZIP full export peut être téléchargé à la racine du repo puis extrait avec “extract here”. Son contenu doit être organisé pour déposer directement les fichiers au bon endroit.
+129. Le ZIP FULL REPOSITORY est destiné en priorité à l’installation automatisée depuis `.zip/` (§54). L’extraction manuelle à la racine reste possible ; le contenu doit être organisé pour déposer directement les fichiers au bon endroit.
 
 130. **Format obligatoire FULL REPOSITORY Operator :** un ZIP extérieur, extractible directement à la racine du dépôt, avec les RULES versionnées, les `SOLOLAST`, les Custom Instructions, `.gitignore`, `README.md`, `CHANGELOG.md`, `.docs/` complet et `.private/` complet de la base locale fournie. Conserver aussi les autres fichiers de cette base, sauf exclusions ci-dessous.
 
-130.1. À la racine du ZIP extérieur, ajouter `regles_contextualisation.zip` contenant les mêmes fichiers octet pour octet, sauf ce ZIP intérieur lui-même.
+130.1. À la racine du ZIP extérieur, ajouter un ZIP intérieur versionné `regles_contextualisation_CTX<version>_SCRIPT<version>_OP<version>_CI<version>.zip`, contenant les mêmes fichiers octet pour octet, sauf ce ZIP intérieur lui-même. Exemple actif : `regles_contextualisation_CTX260_SCRIPT430_OP153_CI015.zip`.
+
+130.1.1. Le ZIP extérieur conserve le format `SOLO_FULL_REPOSITORY_CTX<version>_SCRIPT<version>_OP<version>_CI<version>_YYYYMMDD_HHMMSS.zip`. Les deux noms contiennent les versions des quatre familles de règles ; aucun numéro TODO. Le TODO reste inclus et versionné indépendamment.
+
+130.1.2. Un seul ZIP intérieur actif à la racine ; exclure les précédents du package et les inclure dans la liste d’archivage, y compris le fichier générique `regles_contextualisation.zip` lors de la migration. Les ZIP extérieurs conservés dans `.zip/` ne sont pas déplacés.
 
 130.2. Exclure des deux ZIP `.zip/`, `.git/`, `.old/` et `.exports/`. Ne créer aucun dossier intermédiaire. Ne jamais placer le ZIP intérieur sous `.zip/`.
 
-130.3. Vérifier l'intégrité des deux archives et l'égalité des fichiers qu'elles partagent avant livraison. Ce format concerne le package FULL REPOSITORY, pas les ZIP règle-seule.
+130.3. Vérifier l'intégrité des deux archives et l'égalité des fichiers qu'elles partagent avant livraison. Ce format concerne le package FULL REPOSITORY, pas les ZIP règle-seule. Pour une livraison FULL REPOSITORY, fournir uniquement le lien du ZIP extérieur ; aucun lien individuel vers un fichier déjà inclus, sauf demande explicite.
 
 130.4. Ce FULL REPOSITORY contient des éléments privés : livraison locale uniquement, jamais à publier sur GitHub. La règle GitHub READ ONLY reste applicable.
 
@@ -1622,25 +1628,21 @@ Ces valeurs doivent toujours être remplacées dynamiquement dans les releases f
 
 365. SOLO126 synchronisait la famille Operator avec la baseline de sa release `CTX234` + `SCRIPT417` + `OP126`. Cette référence est historique et ne définit pas la baseline active d’une version Operator ultérieure.
 
-366. Après chaque livraison Operator contenant un nouveau ZIP, un nouveau package ou une nouvelle baseline, la réponse de livraison doit contenir une section explicite nommée `À déplacer vers .old/`.
+366. À chaque livraison FULL REPOSITORY, calculer la liste exhaustive des fichiers à archiver ; l’intégrer directement au bloc unique d’installation (§54). Ne pas afficher une liste séparée dans la réponse standard.
 
-367. Cette section doit lister **exactement, un fichier par ligne**, les anciens fichiers versionnés présents à la racine qui sont remplacés par la livraison courante et qui doivent être archivés sous `.old/`.
+367. La liste de chemins intégrée au bloc doit identifier exactement les anciens fichiers versionnés remplacés, README obsolètes et ZIP internes obsolètes à déplacer sous `.old/`. Conserver cette liste dans la documentation de release.
 
-368. La liste `.old/` doit être directement exploitable par l’utilisateur : aucun ancien nom générique, aucune formulation vague du type `ancienne version`, aucun glob ambigu lorsqu’un nom exact est connu.
+368. Utiliser les noms et chemins exacts issus du MASTER et de la livraison ; aucun glob ambigu. Le nom générique `regles_contextualisation.zip` reste admissible uniquement comme ancien fichier de migration identifié.
 
-369. Si un fichier à archiver peut ne plus être présent parce qu’une livraison précédente a déjà été appliquée, l’Operator doit l’indiquer avec la formule `si encore présent à la racine` sans ajouter de faux fichier.
+369. Si un fichier à archiver a déjà été déplacé, le bloc doit ignorer son absence sans erreur ; ne pas inventer de chemin.
 
 370. Les alias actifs `_RULES_SOLOLAST_*.md` ne doivent pas être déplacés vers `.old/` lors d’une mise à jour normale. Ils sont remplacés en place par la copie exacte de la nouvelle version active correspondante.
 
 371. Les fichiers actifs non versionnés destinés à rester à la racine, notamment `_CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md`, `README.md`, `CHANGELOG.md` et `.gitignore`, ne doivent pas être déplacés automatiquement dans `.old/` uniquement parce qu’un package les remplace. Leur archivage éventuel suit leur règle dédiée lorsqu’elle existe.
 
-372. Si aucun fichier versionné ne doit être déplacé vers `.old/`, l’Operator doit écrire explicitement :
+372. Si aucun fichier ne doit être archivé, le bloc d’installation doit le gérer sans déplacement ; aucune liste vide séparée dans la réponse standard.
 
-```text
-À déplacer vers .old/ : AUCUN
-```
-
-373. La liste `À déplacer vers .old/` doit être fournie **à chaque livraison**, même si l’utilisateur ne la redemande pas et même si le package contient déjà une documentation d’archivage.
+373. L’archivage reste obligatoire à chaque livraison concernée, même sans demande spécifique ; le bloc standard le contient, sans double restitution.
 
 374. Pour les chats **Operator**, le préfixe numérique du titre est séquentiel et ne doit pas être réinitialisé automatiquement à `000.`.
 
@@ -1668,7 +1670,7 @@ où `NNN` est le compteur Operator séquentiel connu, par exemple `001`, `002`, 
 
 383. Un package complet doit également conserver les fichiers racine nécessaires à la distribution et à l’identification de la baseline, notamment `README.md`, les Custom Instructions applicables, les RULES versionnées actives, les alias `SOLOLAST`, `.gitignore` et le manifest d’intégrité lorsque celui-ci fait partie du workflow courant.
 
-384. Avant livraison, l’Operator doit vérifier réellement que `CHANGELOG.md` est présent dans le ZIP complet et que la liste `À déplacer vers .old/` correspond aux versions effectivement remplacées par ce ZIP.
+384. Avant livraison, vérifier la présence de `CHANGELOG.md` dans le ZIP et la correspondance des chemins d’archivage du bloc avec les versions réellement remplacées et les oublis connus.
 
 385. Pour la baseline créée par SOLO126, les versions de référence sont :
 
@@ -2034,19 +2036,19 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 485. À chaque livraison qui crée ou remplace une version SOLO, Operator doit calculer à partir du ZIP local courant et de la livraison produite la liste exacte des fichiers devenus obsolètes dans leur emplacement actif et que l’utilisateur doit déplacer vers `.old/`.
 
-486. La réponse finale doit toujours contenir une section explicite `À déplacer vers .old/`, avec **un chemin exact par ligne**. Cette liste doit inclure les anciennes RULES versionnées remplacées et, lorsque le naming versionné l’impose, les anciens README versionnés remplacés.
+486. La liste exhaustive des chemins à archiver est intégrée au bloc d’installation ; elle inclut les anciennes RULES, README versionnés remplacés et ZIP internes de maintenance obsolètes (130.1.2). Aucune section séparée dans la réponse standard.
 
 487. Les alias `SOLOLAST`, les CHANGELOG maîtres stables, `.gitignore`, `README.md` racine et `CHANGELOG.md` racine ne doivent pas être placés dans cette liste simplement parce qu’ils sont remplacés en place.
 
-488. Si une ancienne version déjà présente dans le ZIP local aurait dû être archivée lors d’une livraison précédente, Operator doit la signaler dans la liste `.old/` de la livraison courante avec son chemin exact. Exemple : une ancienne `_RULES_PRIVATE_SOLO001_BRANDING.md` encore présente alors qu’une version privée BRANDING plus récente est active doit être signalée comme fichier à déplacer vers `.old/`.
+488. Inclure dans le bloc les chemins exacts des anciennes versions encore présentes dans le MASTER et qui auraient dû être archivées lors d’une livraison précédente. Les chemins obsolètes établis par un état local antérieur peuvent être inclus conditionnellement si l’installation intermédiaire n’est pas confirmée.
 
-489. Operator ne déplace ni ne supprime lui-même ces fichiers dans le repository de l’utilisateur. Il fournit la liste ; l’utilisateur effectue le déplacement local.
+489. Operator ne déplace ni ne supprime lui-même ces fichiers dans le repository utilisateur. Il fournit le bloc ; l’utilisateur effectue les déplacements locaux.
 
 490. Cette règle complète les règles 366 à 373 : la présence d’une ancienne version dans le ZIP local est une **information d’archivage**, pas une ambiguïté de version active.
 
 491. Pour chaque baseline active, `_RULES_SOLOLAST_RULESOPERATOR.md` doit être une copie exacte du fichier versionné actif.
 
-492. Règle centrale : **ancienne version encore présente dans le ZIP local = historique non encore archivé ; Operator utilise la version active réelle et livre toujours la liste exacte des fichiers à déplacer vers `.old/`.**
+492. Règle centrale : ancienne version encore présente = historique non encore archivé ; utiliser la version active réelle et intégrer la liste exhaustive des chemins d’archivage au bloc unique.
 
 
 
@@ -2054,11 +2056,11 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 ## 48. AJOUT SOLO138 — COMMANDE `.old/` COPY/PASTE OBLIGATOIRE À CHAQUE LIVRAISON
 
-493. À chaque livraison Operator, la section `À déplacer vers .old/` doit être **exhaustive** et calculée à partir de l’état réel du repository local fourni par l’utilisateur et de la nouvelle livraison. Elle doit couvrir tous les fichiers devenus obsolètes dans leurs emplacements actifs, y compris les oublis d’archivage de livraisons antérieures encore visibles dans le repository local.
+493. À chaque livraison, calculer la liste exhaustive des fichiers obsolètes à partir du MASTER et de la nouvelle livraison, y compris les oublis d’archivage encore visibles ; intégrer cette liste au bloc standard.
 
-494. En plus de la liste lisible des chemins, Operator doit afficher **directement dans la réponse finale de chaque livraison** un bloc shell unique, intégral, immédiatement copiable et exécutable sous Zsh pour tous les déplacements vers `.old/`, même pour un seul fichier. Aucun lien, fichier téléchargeable, annexe, README ou script inclus dans le ZIP ne remplace cet affichage. Son absence est un NOK bloquant de livraison.
+494. Afficher directement dans la réponse finale un bloc Zsh unique, intégral, immédiatement copiable, réalisant l’installation automatisée et tous les déplacements vers `.old/` (§54). Aucun lien, fichier ou script inclus dans le ZIP ne remplace cet affichage. Son absence est un NOK bloquant. Le bloc manuel n’est fourni que sur demande.
 
-495. Lorsque le chemin local du repository est connu, le bloc shell doit utiliser ce chemin réel et être exécutable depuis n’importe quel répertoire. Il doit commencer par se positionner explicitement dans la racine du repository ou utiliser des chemins absolus cohérents.
+495. Le bloc standard s’exécute depuis `.zip/` et vérifie la racine attendue (§54). Pour l’alternative manuelle demandée, utiliser le chemin réel connu de la racine ou des chemins absolus cohérents ; ne pas inventer de chemin.
 
 496. Créer `.old/` avec `mkdir -p .old || exit 1`. Ne jamais écraser une archive automatiquement : vérifier destination et liens symboliques, conserver la source en cas de collision, afficher NOK. Utiliser `mv -n --` ; aucun `mv -f` sauf instruction distincte et explicite d’écrasement.
 
@@ -2095,20 +2097,20 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 501. Les anciens README au naming stable/non versionné devenus obsolètes après adoption du naming README versionné doivent également être inclus dans la commande `.old/` tant qu’ils sont encore présents sous `.docs/`.
 
-502. Les alias SOLOLAST et les CHANGELOG maîtres stables ne sont pas archivés lors d’un simple changement de version ; exception explicite lorsqu’une famille autonome est supprimée (mode ou Conversation). `.gitignore`, README.md, CHANGELOG.md et les ZIP de livraison ne sont jamais déplacés automatiquement pour le seul motif d’une nouvelle livraison.
+502. Les alias SOLOLAST et les CHANGELOG maîtres stables ne sont pas archivés lors d’un simple changement de version ; exception explicite lorsqu’une famille autonome est supprimée (mode ou Conversation). `.gitignore`, README.md, CHANGELOG.md et les ZIP extérieurs de livraison conservés dans `.zip/` ne sont jamais déplacés automatiquement pour le seul motif d’une nouvelle livraison. Exception : les anciens ZIP intérieurs de maintenance à la racine, dont le nom générique hérité, sont archivés selon 130.1.2.
 
-503. La réponse finale contient dans cet ordre : lien du package, liste exhaustive « À déplacer vers .old/ », bloc shell directement affiché, correspondant exactement à cette liste et au format 497, avec confirmation visuelle des déplacements et signalement des NOK.
+503. Réponse standard FULL REPOSITORY, dans cet ordre : un seul lien du ZIP extérieur, un seul bloc Zsh directement affiché (installation et archivage inclus), puis uniquement les NOK et limites nécessaires. Aucune liste d’archivage séparée, aucun lien individuel ni bloc manuel redondant. Alternative manuelle uniquement sur demande.
 
 504. Pour chaque baseline active, `_RULES_SOLOLAST_RULESOPERATOR.md` doit être une copie exacte du fichier versionné actif.
 
-505. Chaque livraison Operator fournit l’archivage complet et exécutable : liste exhaustive et commande copy/paste vers `.old/` directement affichée, calculées depuis le repo local réel, sans écrasement par défaut, avec un rapport visuel de chaque déplacement réussi, collision et échec. Contrôler cette présence avant livraison.
+505. Contrôler avant livraison l’exhaustivité des chemins et la présence du bloc unique exécutable avec archivage sans écrasement et rapport visuel de chaque déplacement, collision et échec. La documentation conserve l’inventaire d’archivage.
 
 
 ------------------------------------------------------------------------
 
-## 49. MÉCANISME ACTIF — INJECTION DIRECTE / CTX MONOLITHIQUE (CI014)
+## 49. MÉCANISME ACTIF — INJECTION DIRECTE / CTX MONOLITHIQUE (CI015)
 
-506. **Baseline active : CTX260 / SCRIPT430 / OP150 / CI014 / TODO004.** Les Custom Instructions constituent un socle comportemental autonome et ne récupèrent aucune RULE. L’utilisateur injecte le contenu source complet de la famille souhaitée dans un message en texte brut (Ctrl + Shift + V ou mécanisme équivalent sous son contrôle). Les fichiers Markdown sont des supports de stockage, distribution et maintenance.
+506. **Baseline active : CTX260 / SCRIPT430 / OP153 / CI015 / TODO007.** Les Custom Instructions constituent un socle comportemental autonome et ne récupèrent aucune RULE. L’utilisateur injecte le contenu source complet de la famille souhaitée dans un message en texte brut (Ctrl + Shift + V ou mécanisme équivalent sous son contrôle). Les fichiers Markdown sont des supports de stockage, distribution et maintenance.
 
 507. Aucune récupération distante ne déclenche une activation, ni au démarrage ni sur GO ou RELOAD. Les consultations de versions, audits et vérifications techniques post-push sont distincts et strictement READ ONLY, uniquement dans le périmètre autorisé. La présente section remplace toute disposition historique incompatible avec l’injection directe et le CTX monolithique.
 
@@ -2116,7 +2118,7 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 509. Les fichiers `SOLOLAST` sont des alias de distribution stables, byte-identiques aux fichiers versionnés actifs. Une version en mémoire ou un fichier historique ne remplace jamais le texte réellement fourni.
 
-510. Aucun chargement automatique d’une famille au premier message. CTX est la famille générale à injecter sauf dispense explicite ; SCRIPT et OP sont fournis selon le besoin. CTX contextualise les dix modes intégrés sans les activer ; seuls leurs déclencheurs propres ou une demande explicite les activent.
+510. Dans un nouveau chat non contextualisé, la CI015 demande exclusivement l’injection manuelle de CTX avant de traiter la demande initiale, sauf dispense explicite. Les trois URL RAW SOLOLAST sont destinées à l’utilisateur et ne déclenchent aucune récupération automatique. Aucun chargement automatique d’une famille au premier message. CTX est la famille générale à injecter sauf dispense explicite ; SCRIPT et OP sont fournis selon le besoin. CTX contextualise les dix modes intégrés sans les activer ; seuls leurs déclencheurs propres ou une demande explicite les activent.
 
 511. Les cinq anciens modes autonomes (1, 2, 4, 5, 6) ont été réintégrés dans CTX avec les trois autres (3, 7, 8). CTX260 ajoute Bug Reporting (9) et intègre Conversation (10) ; la famille Conversation autonome est retirée, avec ses fichiers versionnés, alias, README et CHANGELOG spécifique à archiver sans perte ni écrasement. Aucun fichier MODE autonome ni fichier Conversation autonome actif à la racine. Exception aux règles 487 et 502 pour ces familles retirées.
 
@@ -2126,7 +2128,7 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 514. Si l’utilisateur demande seulement la disponibilité d’un mode déjà contextualisé : « Ce mode est déjà contextualisé. » Si le mode est actif : « Ce mode est déjà actif. » Poursuivre selon les règles du mode sans remplacer une action requise par une confirmation. Lors d’une injection explicite de famille, confirmer famille, version et version remplacée si connue.
 
-515. Contrôler le mécanisme dans un nouveau chat : CI autonome, injection CTX260, tests comportementaux et activation des dix modes depuis CTX sans fichier externe ; injection explicite SCRIPT430 et OP150 sans ajout parasite. CORE CHAIN et FULL ACCEPTANCE 20 checks restent requis pour les releases concernées, en distinguant les contrôles techniques du dépôt et l’observation des comportements. Ne pas déclarer exécuté un test non réalisé. Les plans historiques ne sont pas les tests actifs.
+515. Contrôler le mécanisme dans un nouveau chat : CI autonome, injection CTX260, tests comportementaux et activation des dix modes depuis CTX sans fichier externe ; injection explicite SCRIPT430 et OP153 sans ajout parasite. CORE CHAIN et FULL ACCEPTANCE 20 checks restent requis pour les releases concernées, en distinguant les contrôles techniques du dépôt et l’observation des comportements. Ne pas déclarer exécuté un test non réalisé. Les plans historiques ne sont pas les tests actifs.
 
 516. GitHub reste READ ONLY STRICT. Les archives locales et les coordonnées explicitement fournies dans CTX/CI relèvent de la règle 28.1 ; aucune autorisation de publication distante n'est déduite du GO local.
 
@@ -2136,15 +2138,15 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 ## 50. AJOUT SOLO142 — LIMITE CI 5000 CARACTÈRES + COHÉRENCE DE LIVRAISON
 
-519. Toute Custom Instruction SOLO livrée doit contenir au maximum 5000 caractères, fichier complet compris.
+519. Toute Custom Instruction SOLO livrée doit contenir strictement moins de 5000 caractères, fichier complet compris.
 
-520. Avant toute livraison contenant une Custom Instruction, Operator doit mesurer sa longueur réelle et refuser la livraison si elle dépasse 5000 caractères.
+520. Avant toute livraison contenant une Custom Instruction, Operator doit mesurer sa longueur réelle et refuser la livraison si elle atteint ou dépasse 5000 caractères.
 
 521. Une correction de Custom Instructions qui change son contenu impose un incrément de version CI, la mise à jour de son README versionné et de son CHANGELOG stable.
 
 522. Le ZIP de livraison ne doit contenir que les versions actives courantes, leurs alias SOLOLAST, les README actifs, les CHANGELOG stables et les fichiers nécessaires. Aucune version active précédente ne doit rester dans le ZIP.
 
-523. Pour la baseline OP150, `_RULES_SOLOLAST_RULESOPERATOR.md` doit être une copie exacte de `_RULES_SOLO150_RULESOPERATOR.md`.
+523. Pour la baseline OP153, `_RULES_SOLOLAST_RULESOPERATOR.md` doit être une copie exacte de `_RULES_SOLO153_RULESOPERATOR.md`.
 
 
 ---
@@ -2172,7 +2174,7 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 525.3. Le TODO ne constitue pas un GO. Ne pas réintroduire les tâches retirées ; la création d’un Testing Plan est sur demande, non une action automatique à chaque release.
 
-525.4. Le FULL REPOSITORY ZIP inclut `regles_contextualisation.zip` à sa racine : même inventaire des fichiers livrés, sauf le ZIP interne lui-même, sans dossier enveloppe. Ce ZIP interne constitue le paquet de sources de maintenance à fournir à un nouveau chat Operator ; l’activation des règles reste distincte et suit l’injection explicite en texte brut.
+525.4. Le FULL REPOSITORY ZIP inclut le ZIP interne versionné défini en 130.1 à sa racine : même inventaire des fichiers livrés, sauf le ZIP interne lui-même, sans dossier enveloppe. Ce ZIP interne constitue le paquet de sources de maintenance à fournir à un nouveau chat Operator ; l’activation des règles reste distincte et suit l’injection explicite en texte brut.
 
 ## 53. AJOUT OP150 — MODE TESTING PLAN
 
@@ -2337,3 +2339,20 @@ CTX239 / SCRIPT420 / OP135 / CI005
 526.8.4. Ne modifier aucun élément du corpus cible lors de la production du plan. L’analyse ou la correction de règles obsolètes est hors périmètre, sauf demande distincte.
 
 526.8.5. Livrer le fichier Markdown UTF-8 intégral et réellement téléchargeable, autonome et prêt à injecter. La création du plan n’est pas une preuve d’exécution ni de conformité ; ne pas générer automatiquement de plan à chaque release.
+
+
+## 54. AJOUT OP152 — INSTALLATION LOCALE AUTOMATISÉE VALIDÉE / ALTERNATIVE MANUELLE
+
+527. La procédure d’installation automatisée est la procédure standard à chaque livraison FULL REPOSITORY. Son fonctionnement nominal sous Zsh a été validé par le retour terminal utilisateur du 02/12/2026 sur OP151 et le contrôle structurel. Alternative manuelle sur demande uniquement ; respecter 493 à 505 incluses et la réponse courte 503.
+
+527.1. L’utilisateur télécharge le FULL REPOSITORY ZIP dans `.zip/` à la racine du repository local et ouvre un terminal Zsh dans ce dossier. Operator affiche systématiquement le bloc unique intégral avec le nom exact du ZIP livré et tous les chemins d’archivage ; aucune liste séparée. Exécution locale exclusivement par l’utilisateur.
+
+527.2. Le bloc vérifie le répertoire courant `.zip/`, la racine attendue, les prérequis, le fichier ZIP exact et son intégrité. Il extrait dans un sous-répertoire temporaire unique de `.zip/`, sans modifier le ZIP original. Les erreurs critiques arrêtent la suite.
+
+527.3. Copier tout le contenu extrait, y compris les fichiers et dossiers cachés et le ZIP interne, vers le dossier parent du `.zip/` (racine du repository), en remplaçant les fichiers correspondants sans confirmation interactive. Ne pas supprimer les autres fichiers du repository ; exclure toute mutation Git. Refuser les chemins de destination symboliques ou incompatibles susceptibles de détourner la copie.
+
+527.4. Après copie réussie, exécuter dans le même bloc tous les déplacements exacts vers `.old/` (493 à 505) sans écraser d’archive ; signaler collisions et échecs, conserver la source en cas de collision, ignorer les sources absentes. Inclure les ZIP internes obsolètes identifiés, nommés avec leurs versions réelles CTX/SCRIPT/OP/CI, et le nom générique hérité si encore présent. Ne jamais archiver le ZIP interne actif, les ZIP extérieurs dans `.zip/` ni les alias actifs.
+
+527.5. Après succès intégral, nettoyer uniquement le répertoire temporaire créé pour cette installation et conserver le ZIP original dans `.zip/`. En cas de NOK, conserver les éléments temporaires disponibles, afficher le chemin et ne pas annoncer un succès. La copie avec écrasement n’est pas une transaction ni un rollback automatique ; une erreur après son début peut nécessiter une reprise locale.
+
+527.6. Avant livraison, tester le bloc en simulation isolée : succès, fichiers cachés, écrasement, conservation des fichiers hors livraison, archivage et collisions, absence de ZIP, archive invalide, nouvelle exécution. Indiquer uniquement les NOK et limites nécessaires, dont le shell réellement testé s’il diffère de Zsh. Distinguer validation nominale historique et exécution réelle de la release. Aucun test sur le repository réel ni écriture GitHub.

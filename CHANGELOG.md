@@ -5,10 +5,27 @@ Author: Bruno DELNOZ
 Email: bruno.delnoz@protonmail.com
 Project: SOLO AI Rules by NoXoZ
 Family: REPOSITORY
-Version: CTX260 / SCRIPT430 / OP150 / CI014 / TODO004
-Date / Time: 2026-12-02 05:40:58 +01:00
+Version: CTX260 / SCRIPT430 / OP153 / CI015 / TODO007
+Date / Time: 2026-12-02 09:53:53 +01:00
 Status: LOCAL / ACTIF
 -->
+
+## CTX260 / SCRIPT430 / OP153 / CI015 / TODO007 — 2026-12-02 09:53:53 +01:00
+1. OP153 : réponse de release courte, lien unique et bloc Zsh installation + archivage ; liste et bloc manuel séparés supprimés du format standard.
+2. ZIP interne versionné précédent archivé ; TODO absent des deux noms. Règle 34 (pas de mémoire implicite) confirmée, §53 inchangé. TODO007 : références de reprise actualisées, tâche reportée inchangée.
+3. Livraison locale uniquement.
+
+## CTX260 / SCRIPT430 / OP152 / CI015 / TODO006 — 2026-12-02 09:28:10 +01:00
+1. OP152 : ZIP interne versionné CTX/SCRIPT/OP/CI ; TODO exclu des deux noms de ZIP ; migration du ZIP interne générique vers `.old/`.
+2. Installation automatisée nominalement validée par le retour utilisateur sous Zsh OP151 ; méthode manuelle alternative ; un seul lien FULL REPOSITORY.
+3. TODO006 : validation nominale clôturée ; Testing Plan CTX260 reporté, règles §53 et plans existants inchangés. CTX260, SCRIPT430 et CI015 inchangés.
+4. Livraison locale uniquement.
+
+## CTX260 / SCRIPT430 / OP151 / CI015 / TODO005 — 2026-12-02 09:10:44 +01:00
+1. CI015 : règle d’or, trois URL RAW, compaction ; PDF intact.
+2. OP151 : MASTER ZIP local exclusif et installation locale automatisée optionnelle, expérimentale.
+3. CTX260 et SCRIPT430 inchangés. TODO005 : plan CTX260 reporté, validation locale du bloc restant à réaliser.
+4. Livraison locale uniquement ; aucune mutation GitHub. Contrôles dans `.docs/`.
 
 ## CTX260 / SCRIPT430 / OP150 / CI014 / TODO004 — 2026-12-02 05:40:58 +01:00
 1. CTX260 : ajout Bug Reporting et Conversation (fusion de CONVERSATION004), TODO global, conventions bureautiques, SPECS, numbering. PDF27 et modes 1–8 inchangés. Titrage centralisé en CTX0.4 ; retrait famille Conversation et documentation active, historique à archiver.
