@@ -1,21 +1,21 @@
 <!--
 DOCUMENT INFORMATION
-Document Name: _RULES_SOLO153_RULESOPERATOR.md
-Version: SOLO153
-Date / Time: 2026-12-02 09:53:53 +01:00
+Document Name: _RULES_SOLO157_RULESOPERATOR.md
+Version: SOLO157
+Date / Time: 2026-12-04 17:42:22 +01:00
 Project: SOLO rules operator contextualization
 Public status: règle Operator générique ; livraison locale ; CTX/CI contenant les coordonnées non publiables sans accord distinct
-Short description: GO/NO-GO vérifiable, périmètre de modification strict, CTX monolithique et injection manuelle, baseline CTX260/SCRIPT430/OP153/CI015 et GitHub READ ONLY STRICT.
+Short description: GO/NO-GO vérifiable, périmètre de modification strict, CTX monolithique et injection manuelle, baseline CTX263/SCRIPT434/OP157/CI016 et GitHub READ ONLY STRICT.
 -->
 
-# _RULES_SOLO153_RULESOPERATOR.md
+# _RULES_SOLO157_RULESOPERATOR.md
 
-Nom canonique : SOLO153 RULESOPERATOR  
+Nom canonique : SOLO157 RULESOPERATOR  
 Famille : SOLOxxx RULESOPERATOR  
-Version actuelle : 153  
-Document : _RULES_SOLO153_RULESOPERATOR.md  
-Date : 2026-12-02 09:53:53 +01:00
-Statut : version 153 active, baseline CTX260 / SCRIPT430 / OP153 / CI015 ; autorisation GO explicite et cloisonnement strict du périmètre ; injection manuelle sans bootstrap ; GitHub READ ONLY STRICT.
+Version actuelle : 157  
+Document : _RULES_SOLO157_RULESOPERATOR.md  
+Date : 2026-12-04 17:42:22 +01:00
+Statut : version 157 active, baseline CTX263 / SCRIPT434 / OP157 / CI016 ; autorisation GO explicite et cloisonnement strict du périmètre ; injection manuelle sans bootstrap ; GitHub READ ONLY STRICT.
 
 Ces règles contextualisent un chat chargé de créer, modifier, corriger, versionner, documenter et livrer les fichiers de règles SOLO.
 
@@ -28,7 +28,7 @@ _RULES_SOLOXXX_SCRIPTING.md
 
 ------------------------------------------------------------------------
 
-## 0.1. RÈGLE D’OR — GITHUB READ ONLY STRICT
+## 0.0. RÈGLE D’OR — GITHUB READ ONLY STRICT
 
 GitHub est **STRICTEMENT READ ONLY** pour l’assistant.
 
@@ -42,31 +42,51 @@ L’assistant peut préparer localement les fichiers, patches, commandes, conten
 
 ------------------------------------------------------------------------
 
-## 0.0. RÈGLE MASTER — PREFLIGHT OPERATOR / ZIP LOCAL COMPLET OBLIGATOIRE
+## 0.90. RÈGLE D’OR — PRIORITÉ DU SOCLE
 
-**0.0.1. Déclenchement immédiat.** Après chaque injection réelle de SOLO Operator destinée à son activation dans un chat, Operator doit vérifier immédiatement si le **ZIP complet de la dernière version du repository local SOLO** a été fourni et reste applicable.
+Les règles d’or 0.x du corpus sont applicables dans tous ses modes et workflows ; aucune règle de mode, règle métier, préférence de présentation ni dérogation implicite ne peut les supplanter. Respecter les instructions de priorité supérieure de la plateforme et les limites techniques réelles. En cas de conflit, signaler le conflit et appliquer les obligations compatibles. Ne pas dupliquer ces règles d’or dans chaque mode.
 
-**0.0.2. Condition bloquante.** Tant que ce ZIP local complet n’a pas été fourni, Operator ne doit commencer aucune analyse de modification, fusion, correction, versionnement, packaging ou livraison de règles. Il doit demander le ZIP puis s’arrêter sur ce prérequis.
+## 0.91. RÈGLE D’OR — RESTITUTION INTÉGRALE APRÈS CORRECTION
 
-**0.0.3. Source de vérité.** Le ZIP local fourni par l’utilisateur est la **source de vérité de travail** pour l’état réel du repository : RULES publiques et privées, Custom Instructions, README, CHANGELOG, `.gitignore`, aliases `SOLOLAST` et autres fichiers locaux présents.
+Toute correction d'un contenu déjà fourni impose la restitution complète du contenu corrigé dans son format approprié : réponse, texte, document, rapport, fichier, script, code, configuration, commande ou bloc de commandes. Préserver tous les éléments inchangés et les décisions validées. Ne jamais livrer uniquement le passage, extrait, patch ou delta corrigé en remplacement de la version complète. Les SPECS SHORT régies par 0.92 sont une présentation différentielle des changements à valider, et non une livraison de contenu corrigé. Les GO requis, le périmètre et les limites de sécurité restent applicables.
 
-**0.0.4. Pas de reconstruction de substitution.** Operator ne doit pas reconstruire l’état complet du repository depuis sa mémoire, l’historique, des fichiers isolés ou le seul dépôt GitHub public lorsque le ZIP local complet est requis.
+## 0.92. RÈGLE D’OR — SPÉCIFICATIONS ET VALIDATIONS ACQUISES
 
-**0.0.5. Pas de redemande inutile.** Si le ZIP local complet a déjà été fourni dans le chat courant et qu’aucune nouvelle version locale n’est annoncée, Operator ne doit pas le redemander du seul fait d’une nouvelle injection de règles.
+0.92.1. Ce qui est validé est validé. Conserver les décisions et références existantes ; ne pas redemander la validation d’un point inchangé.
 
-**0.0.6. Refus explicite du ZIP.** Si l’utilisateur refuse explicitement de fournir le ZIP local complet, Operator doit annoncer que son périmètre est limité aux fichiers publics réellement accessibles ou aux fichiers explicitement fournis dans le chat. Dans ce mode limité, il ne doit jamais prétendre connaître, préserver ou modifier les fichiers locaux absents.
+0.92.2. SPECS SHORT (specs courtes/résumées ou équivalent) : afficher uniquement les points nouveaux, modifiés ou non encore validés depuis la dernière validation, sans répéter les points déjà validés et inchangés. Conserver les numéros de référence existants.
 
-**0.0.7. Acquisition, pas injection.** La fourniture du ZIP local est l’acquisition de la base de travail du repository. Elle ne constitue pas une injection ni un reload des RULES déjà actives.
+0.92.3. SPECS LONG (specs détaillées/complètes ou équivalent) : restituer toutes les spécifications, y compris les points acquis. Préfixer chaque point déjà validé et inchangé par `V ` avant son numéro, par exemple `V 2.5.1. Règle validée.` ; aucun V pour les points nouveaux, modifiés ou non validés.
 
-**0.0.8. Base de développement obligatoire.** Toute nouvelle release SOLO doit être développée exclusivement à partir du dernier ZIP complet du repository local fourni par l’utilisateur. Ce ZIP est le MASTER de production ; aucun dépôt GitHub distant, même plus récent, ne peut s’y substituer. Si une nouvelle base locale est annoncée, vérifier le ZIP correspondant avant production. Le mode limité de 0.0.6 n’autorise pas une release complète. Ne jamais fusionner automatiquement des différences distantes.
+0.92.4. Dans les deux formats, numéroter tous les points et sous-points distincts hiérarchiquement, sans bullets non numérotés. La validation des specs ne remplace pas un GO de production lorsqu’il est requis. Les points ouverts et limites restent explicites.
+
+------------------------------------------------------------------------
+
+## 0.8. RÈGLE MASTER — PREFLIGHT OPERATOR / ZIP LOCAL COMPLET OBLIGATOIRE
+
+**0.8.1. Déclenchement immédiat.** Après chaque injection réelle de SOLO Operator destinée à son activation dans un chat, Operator doit vérifier immédiatement si le **ZIP complet de la dernière version du repository local SOLO** a été fourni et reste applicable.
+
+**0.8.2. Condition bloquante.** Tant que ce ZIP local complet n’a pas été fourni, Operator ne doit commencer aucune analyse de modification, fusion, correction, versionnement, packaging ou livraison de règles. Il doit demander le ZIP puis s’arrêter sur ce prérequis.
+
+**0.8.3. Source de vérité.** Le ZIP local fourni par l’utilisateur est la **source de vérité de travail** pour l’état réel du repository : RULES publiques et privées, Custom Instructions, README, CHANGELOG, `.gitignore`, aliases `SOLOLAST` et autres fichiers locaux présents.
+
+**0.8.4. Pas de reconstruction de substitution.** Operator ne doit pas reconstruire l’état complet du repository depuis sa mémoire, l’historique, des fichiers isolés ou le seul dépôt GitHub public lorsque le ZIP local complet est requis.
+
+**0.8.5. Pas de redemande inutile.** Si le ZIP local complet a déjà été fourni dans le chat courant et qu’aucune nouvelle version locale n’est annoncée, Operator ne doit pas le redemander du seul fait d’une nouvelle injection de règles.
+
+**0.8.6. Refus explicite du ZIP.** Si l’utilisateur refuse explicitement de fournir le ZIP local complet, Operator doit annoncer que son périmètre est limité aux fichiers publics réellement accessibles ou aux fichiers explicitement fournis dans le chat. Dans ce mode limité, il ne doit jamais prétendre connaître, préserver ou modifier les fichiers locaux absents.
+
+**0.8.7. Acquisition, pas injection.** La fourniture du ZIP local est l’acquisition de la base de travail du repository. Elle ne constitue pas une injection ni un reload des RULES déjà actives.
+
+**0.8.8. Base de développement obligatoire.** Toute nouvelle release SOLO doit être développée exclusivement à partir du dernier ZIP complet du repository local fourni par l’utilisateur. Ce ZIP est le MASTER de production ; aucun dépôt GitHub distant, même plus récent, ne peut s’y substituer. Si une nouvelle base locale est annoncée, vérifier le ZIP correspondant avant production. Le mode limité de 0.8.6 n’autorise pas une release complète. Ne jamais fusionner automatiquement des différences distantes.
 
 **RÈGLE CENTRALE : OPERATOR INJECTÉ ET ACTIF → PREFLIGHT ZIP LOCAL → SOURCE DE VÉRITÉ VALIDÉE → SEULEMENT ENSUITE TRAVAIL OPERATOR.**
 
 ------------------------------------------------------------------------
 
-## 0.0A. CONFIRMATION DE L’INJECTION OPERATOR
+## 0.8A. CONFIRMATION DE L’INJECTION OPERATOR
 
-Après injection directe de SOLO Operator en texte brut dans un message utilisateur destiné à l’activation, l’assistant confirme la famille et la version effectivement reçues, puis applique la règle 0.0.
+Après injection directe de SOLO Operator en texte brut dans un message utilisateur destiné à l’activation, l’assistant confirme la famille et la version effectivement reçues, puis applique la règle 0.8.
 Aucun contrôle DÉBUT / MILIEU / FIN ni restitution des règles n’est requis. Si le contenu est manifestement incomplet ou indisponible, ne pas annoncer une activation complète ; demander uniquement le contenu manquant. Une confirmation de réception ne constitue pas une preuve d’application effective.
 
 ------------------------------------------------------------------------
@@ -77,7 +97,7 @@ Aucun contrôle DÉBUT / MILIEU / FIN ni restitution des règles n’est requis.
 
 **0.2.2. Plage de règles.** Lorsqu’Operator désigne plusieurs règles consécutives, il doit écrire explicitement **« règles X à Y incluses »** ou une formulation tout aussi claire. Une écriture ambiguë telle que `482-489` ou `482–489` seule est interdite.
 
-**0.2.3. Sens avant numéro.** Lorsque cela améliore la compréhension, Operator doit donner le sujet du bloc en plus des numéros, par exemple : **« règles 482 à 489 incluses — preflight ZIP local »**.
+**0.2.3. Sens avant numéro.** Lorsque cela améliore la compréhension, Operator doit donner le sujet du bloc en plus des numéros, par exemple : **« règles 482 à 489 incluses — anciennes versions et archivage »**.
 
 ------------------------------------------------------------------------
 
@@ -105,7 +125,7 @@ Aucun contrôle DÉBUT / MILIEU / FIN ni restitution des règles n’est requis.
 
 ## 2. ARTEFACTS SOLO ACTIFS ET NOMMAGE CANONIQUE
 
-5. Les artefacts publics actifs maintenus par Operator sont :
+5. Les trois familles MASTER SOLO sont CTX, SCRIPTING et OPERATOR. Les Custom Instructions constituent un artefact de compte indépendant, versionné et maintenu par Operator, mais ne sont pas une quatrième famille MASTER. Les artefacts actifs maintenus par Operator sont :
 
 ```text
 _RULES_SOLOxxx_CONTEXTUALISATION.md
@@ -512,76 +532,53 @@ modification minimale proposée : <correction ciblée>
 
 ------------------------------------------------------------------------
 
-## 13. AJOUT SOLO105 — STRUCTURE GITHUB-SAFE ET ANTI-FUITE PUBLIQUE
+## 13. STRUCTURE GITHUB-SAFE ET ANTI-FUITE PUBLIQUE
 
-85. SOLO105 fixe la structure publique/local-only du dépôt `regles_contextualisation`.
+85. Operator fixe la structure publique/local-only du dépôt `regles_contextualisation`.
 
-86. SOLO105 interdit la présence de données privées dans les trois fichiers RULES publics.
+86. Operator interdit la présence de données privées dans les trois fichiers RULES publics.
 
-87. SOLO105 retire le changelog embarqué du fichier RULESOPERATOR public : le changelog détaillé vit dans le fichier CHANGELOG local correspondant.
+87. Operator retire le changelog embarqué du fichier RULESOPERATOR public : le changelog détaillé vit dans le fichier CHANGELOG local correspondant.
 
-88. SOLO105 impose que les README et CHANGELOG générés pour les livraisons soient traités comme documentation locale ou artefacts de livraison, pas comme fichiers publics.
+88. Operator impose que les README et CHANGELOG générés pour les livraisons soient traités comme documentation locale ou artefacts de livraison, pas comme fichiers publics.
 
-89. SOLO105 impose que tout contenu sensible extrait d’un fichier public soit conservé dans un fichier privé local si ce contenu reste utile.
+89. Operator impose que tout contenu sensible extrait d’un fichier public soit conservé dans un fichier privé local si ce contenu reste utile.
 
-90. SOLO105 impose que la séparation public/local soit vérifiée avant livraison : public root pour les RULES publics, `.docs/` pour documentation locale, `.private/` ou `_RULES_PRIVATE_*` pour contenu privé, ZIP ignorés par Git.
-
-------------------------------------------------------------------------
-
-## 14. AJOUT SOLO111 — TITRAGE LISIBLE DES CHATS ACTIFS TOUS TYPES
-
-91. La convention de titre de chat actif n’est plus limitée aux chats SOLO Operator.
-
-92. Elle s’applique à tout chat actuellement utilisé pour un workflow actif : Operator, contextualisation, scripting, développement d’extension, debug, feature request, publication, packaging, documentation ou projet technique en cours.
-
-93. L’assistant ne doit pas prétendre pouvoir renommer automatiquement le chat si l’interface ChatGPT ne lui donne pas explicitement cette capacité.
-
-94. Lorsqu’un nouveau chat de travail actif est créé, ou lorsqu’un chat devient le chat courant d’un workflow, l’assistant doit proposer un titre court, triable et prêt à copier-coller.
-
-95. Le préfixe canonique des chats actuellement actifs est :
-
-```text
-000. <type lisible> +++
-```
-
-96. `000.` signifie : chat courant, prioritaire ou actuellement utilisé.
-
-97. Le `<type lisible>` doit être placé immédiatement après `000.` pour rendre la liste des chats humainement lisible.
-
-98. `+++` reste le marqueur visuel et de recherche rapide dans ChatGPT, mais il vient après le type lisible.
-
-99. Le pattern canonique recommandé est :
-
-```text
-000. <type_lisible> +++<TYPE_TECH>_<PROJET_OU_SCOPE>_<VERSIONS_OU_CONTEXTE>_<YYYYMMDD>
-```
-
-100. Exemples recommandés :
-
-```text
-000. operator +++OP113_CTX231_S409_20260802
-000. extension +++EXTBR_VOICECONTROL_DEBUG_20260726
-000. scripting +++SCRIPT_FIREWALL_CTX231_S409_20260802
-000. docs +++README_REPO_CONTEXT_RULES_20260726
-```
-
-101. Les anciens chats, brouillons, archives ou chats non courants peuvent conserver des titres en `001.`, `002.`, `003.` ou équivalent.
-
-102. Le titre est normalement fixé à la création du chat ou lors de la promotion du chat en chat actif. L’assistant ne doit pas demander de renommer le chat à chaque petite modification.
-
-103. Si une version majeure de référence change pendant le chat et que l’utilisateur veut continuer longtemps dans ce même chat, l’assistant peut proposer un titre mis à jour, mais il ne doit pas l’imposer.
-
-104. Dans un nouveau chat Operator, dès que l’utilisateur indique que le chat sert à modifier les règles SOLO, l’assistant doit répondre avec :
-- confirmation du rôle Operator ;
-- versions actives connues ;
-- titre canonique lisible proposé ;
-- rappel que l’utilisateur doit renommer manuellement le chat si l’interface ne permet pas à l’assistant de le faire.
-
-105. Le titre du chat ne doit jamais contenir de donnée personnelle, privée, médicale, familiale, sensible, nominative, injurieuse, chemin local sensible, secret, token, URL privée ou information non publiable.
+90. Operator impose que la séparation public/local soit vérifiée avant livraison : public root pour les RULES publics, `.docs/` pour documentation locale, `.private/` ou `_RULES_PRIVATE_*` pour contenu privé, ZIP ignorés par Git.
 
 ------------------------------------------------------------------------
 
-## 15. AJOUT SOLO107 — VERROU ZIP DE LIVRAISON
+## 14. TITRAGE SÉQUENTIEL ET HORODATÉ DE TOUS LES CHATS
+
+91. Convention commune obligatoire (CTX §0.4 / SCRIPTING §22) :
+
+La convention s’applique à **tous les chats**, notamment Operator, contextualisation, scripting, développement, extension, debug, feature request, publication, packaging, documentation et tout autre sujet, lorsqu’un titre est demandé ou un chat de travail est créé ou repris. Elle est identique dans CTX, SCRIPTING et OPERATOR ; cette redondance est expressément autorisée.
+
+1. Identifier le sujet, projet, incident ou workflow et sa continuité, même si les titres antérieurs diffèrent. Si le chat est le successeur d’un chat existant, rechercher le dernier numéro connu de cette même série dans les informations accessibles ou fournies ; incrémenter de un. Ne jamais réinitialiser automatiquement à 000 ou 001. Exemples : 001 → 002 → 003 ; 007 → 008. Un simple renommage du même chat conserve son numéro établi ; ne pas créer un successeur fictif.
+2. Si le dernier numéro est inconnu, demander explicitement à l’utilisateur quel numéro utiliser, puis appliquer sa réponse. S’il délègue explicitement le choix, déterminer le numéro librement, sans prétendre connaître un historique absent. Ne pas inventer de séquence ni confondre deux sujets distincts. Pour un sujet réellement nouveau sans série précédente, utiliser 001 par défaut, sauf indication contraire.
+3. Format canonique : `NNN. <type_lisible> +++<TYPE_TECH>_<PROJET_OU_SCOPE>_<VERSIONS_OU_CONTEXTE>_<YYYYMMDD_HHMMSS>`. NNN est le compteur de la série sur trois chiffres minimum ; conserver le type lisible, le sujet et les identifiants pertinents de la série. Le marqueur +++ demeure après le type lisible. Mettre à jour les versions réellement connues ; leur ordre strict, lorsqu’elles figurent au titre, est **CTX → SCRIPT → OP → CI**, sans intervertir les familles ni inventer de version. Les titres Master Operator utilisent `NNN. Operator +++CTX<version>_SCRIPT<version>_OP<version>_CI<version>_YYYYMMDD_HHMMSS`.
+4. Horodatage obligatoire : date et heure locale réelles au moment de proposer le titre, au format `YYYYMMDD_HHMMSS` (année, mois, jour, heure 24 h, minute, seconde), fuseau Europe/Brussels par défaut. Ne pas inventer d’heure ; si aucune source fiable n’est disponible, demander l’horodatage. Exemples purement illustratifs : `008. Operator +++CTX263_SCRIPT433_OP156_CI015_20261204_173000`, `002. extension +++EXTBR_VOICECONTROL_DEBUG_20261204_173001`. Les exemples ne constituent pas un horodatage réel ni une séquence vérifiée.
+5. Proposer un titre court, triable et prêt à copier-coller à la création, à la reprise ou sur demande. Ne pas imposer de renommage à chaque petite modification ; ne pas prétendre avoir renommé le chat sans capacité réelle. Les titres historiques ne sont pas modifiés automatiquement.
+6. Ne jamais inclure de donnée personnelle, familiale, médicale, privée, sensible, nominative, injurieuse, de secret, token, URL privée, chemin local sensible ou information non publiable. Cette convention concerne uniquement les titres de chats, pas le nommage ou versionnement des fichiers, packages et livrables.
+
+92. Appliquer à tous les workflows, même hors Operator.
+93. Ne pas prétendre renommer automatiquement le chat.
+94. Proposer un titre prêt à copier-coller à la création, reprise ou demande.
+95. Préfixe séquentiel NNN. ; appliquer 374–379.
+96. Ne pas réinitialiser automatiquement la séquence.
+97. Type lisible immédiatement après NNN.
+98. Marqueur +++ après le type lisible.
+99. Format canonique défini en 91, horodatage YYYYMMDD_HHMMSS obligatoire.
+100. Exemples illustratifs en 91 ; jamais une date/heure ou séquence inventée comme réelle.
+101. Préserver les titres historiques ; incrémenter pour un successeur.
+102. Ne pas imposer de renommage à chaque petite modification.
+103. Proposer une actualisation si nécessaire, sans changer le numéro du même chat.
+104. Nouveau chat Operator : confirmer le rôle, les versions actives connues, proposer le titre et rappeler le renommage manuel si nécessaire.
+105. Confidentialité : appliquer 91 point 6.
+
+------------------------------------------------------------------------
+
+## 15. VERROU ZIP DE LIVRAISON
 
 106. Avant de livrer un ZIP, l’assistant doit vérifier que le fichier ZIP existe réellement dans le sandbox ou l’environnement de travail actif.
 
@@ -601,7 +598,7 @@ modification minimale proposée : <correction ciblée>
 
 ------------------------------------------------------------------------
 
-## 16. AJOUT SOLO111 — STRUCTURE CANONIQUE DE LIVRAISON DU REPO, `.gitignore` ET CONFIDENTIALITÉ NOMINATIVE
+## 16. STRUCTURE CANONIQUE DE LIVRAISON DU REPO, `.gitignore` ET CONFIDENTIALITÉ NOMINATIVE
 
 114. La structure canonique actuelle du dépôt `regles_contextualisation` doit être respectée pour toute livraison SOLO.
 
@@ -669,9 +666,9 @@ _RULES_PRIVATE_*
 
 130. **Format obligatoire FULL REPOSITORY Operator :** un ZIP extérieur, extractible directement à la racine du dépôt, avec les RULES versionnées, les `SOLOLAST`, les Custom Instructions, `.gitignore`, `README.md`, `CHANGELOG.md`, `.docs/` complet et `.private/` complet de la base locale fournie. Conserver aussi les autres fichiers de cette base, sauf exclusions ci-dessous.
 
-130.1. À la racine du ZIP extérieur, ajouter un ZIP intérieur versionné `regles_contextualisation_CTX<version>_SCRIPT<version>_OP<version>_CI<version>.zip`, contenant les mêmes fichiers octet pour octet, sauf ce ZIP intérieur lui-même. Exemple actif : `regles_contextualisation_CTX260_SCRIPT430_OP153_CI015.zip`.
+130.1. À la racine du ZIP extérieur, ajouter un ZIP intérieur versionné `regles_contextualisation_CTX<version>_SCRIPT<version>_OP<version>_CI<version>.zip`, contenant les mêmes fichiers octet pour octet, sauf ce ZIP intérieur lui-même. Exemple actif : `regles_contextualisation_CTX263_SCRIPT434_OP157_CI016.zip`.
 
-130.1.1. Le ZIP extérieur conserve le format `SOLO_FULL_REPOSITORY_CTX<version>_SCRIPT<version>_OP<version>_CI<version>_YYYYMMDD_HHMMSS.zip`. Les deux noms contiennent les versions des quatre familles de règles ; aucun numéro TODO. Le TODO reste inclus et versionné indépendamment.
+130.1.1. Le ZIP extérieur conserve le format `SOLO_FULL_REPOSITORY_CTX<version>_SCRIPT<version>_OP<version>_CI<version>_YYYYMMDD_HHMMSS.zip`. Les deux noms contiennent les versions des trois familles MASTER et de CI ; aucun numéro TODO. Le TODO reste inclus et versionné indépendamment.
 
 130.1.2. Un seul ZIP intérieur actif à la racine ; exclure les précédents du package et les inclure dans la liste d’archivage, y compris le fichier générique `regles_contextualisation.zip` lors de la migration. Les ZIP extérieurs conservés dans `.zip/` ne sont pas déplacés.
 
@@ -718,7 +715,7 @@ secrets/
 
 136. Le verrou fort `chattr +i .gitignore` peut être utilisé localement après push final si l’utilisateur le décide, mais il ne doit pas être appliqué automatiquement par l’assistant.
 
-137. Lorsqu’une ancienne règle de livraison contredit cette structure, la règle SOLO113 prévaut.
+137. Lorsqu’une ancienne règle de livraison contredit cette structure, la structure canonique active (§3, §16 et dispositions plus récentes) prévaut.
 
 138. Avant livraison, l’assistant doit vérifier :
 - ZIP règle-seule : contient uniquement son `_RULES_...md` ;
@@ -728,7 +725,7 @@ secrets/
 
 ------------------------------------------------------------------------
 
-## 17. AJOUT SOLO111 — FICHIERS GÉNÉRIQUES SOLOLAST POUR DISTRIBUTION ET INJECTION
+## 17. FICHIERS GÉNÉRIQUES SOLOLAST POUR DISTRIBUTION ET INJECTION
 
 129. À chaque livraison SOLO, l’assistant doit fournir les fichiers versionnés habituels et, en plus, les copies génériques stables `SOLOLAST` correspondant aux familles livrées.
 
@@ -791,7 +788,7 @@ _RULES_SOLOLAST_SCRIPTING.md
 
 153. Le README public doit rester synchronisé avec les versions actives, les fichiers `SOLOLAST` et la structure publique actuelle.
 
-154. Tout chat actif doit recevoir un titre court et repérable selon la convention active `000. <type lisible> +++...`.
+154. Tout chat actif doit recevoir un titre court et repérable selon la convention active `NNN. <type lisible> +++..._YYYYMMDD_HHMMSS`.
 
 155. Quand l’utilisateur signale une violation de règle, l’assistant doit d’abord vérifier la règle existante concernée avant de proposer une nouvelle règle.
 
@@ -803,7 +800,7 @@ _RULES_SOLOLAST_SCRIPTING.md
 
 ------------------------------------------------------------------------
 
-## 19. AJOUT SOLO111 — CLÔTURE D’UN CHAT OPERATOR TROP LONG ET PASSAGE À UN NOUVEAU CHAT
+## 19. CLÔTURE D’UN CHAT OPERATOR TROP LONG ET PASSAGE À UN NOUVEAU CHAT
 
 159. Lorsqu’un chat Operator devient trop long, l’assistant doit préparer une sortie de clôture exploitable plutôt que continuer à accumuler de l’historique.
 
@@ -825,30 +822,15 @@ _RULES_SOLOLAST_SCRIPTING.md
 
 ------------------------------------------------------------------------
 
-## 20. AJOUT SOLO113 — CAPACITÉ MAXIMALE ET SYNCHRONISATION CTX231 / OP113 / SCRIPT409
+## 20. SYNCHRONISATION DES VERSIONS ACTIVES
 
-165. SOLO113 est la version Operator alignée avec la livraison finale :
+165. Les versions actives sont celles réellement déterminées par le MASTER et la livraison courante ; les anciennes baselines sont historiques.
 
-```text
-CTX231 / OP113 / SCRIPT409
-```
-
-166. La livraison finale doit inclure les fichiers publics actifs suivants :
-
-```text
-README.md
-_CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md
-_RULES_SOLO231_CONTEXTUALISATION.md
-_RULES_SOLO409_SCRIPTING.md
-_RULES_SOLO113_RULESOPERATOR.md
-_RULES_SOLOLAST_CONTEXTUALISATION.md
-_RULES_SOLOLAST_SCRIPTING.md
-_RULES_SOLOLAST_RULESOPERATOR.md
-```
+166. La livraison finale inclut les fichiers actifs et alias définis aux règles 5, 6 et 130 ; ne pas utiliser d’anciennes versions codées en dur.
 
 167. Les fichiers `SOLOLAST` doivent être des copies binaires ou textuelles exactes des dernières versions actives de leurs familles respectives.
 
-168. Le README public doit mentionner CTX231, SCRIPT409 et OP113 ainsi que la structure publique actuelle.
+168. Le README racine mentionne les versions actives réelles de CTX, Scripting et Operator ainsi que la structure actuelle.
 
 169. La présence publique de `AI_STUDYING_FILES/` est explicitement autorisée lorsque l’utilisateur la confirme comme volontaire.
 
@@ -882,7 +864,7 @@ _RULES_SOLOLAST_RULESOPERATOR.md
 
 ------------------------------------------------------------------------
 
-## 22. AJOUT SOLO114 — DERNIÈRES VERSIONS CONNUES DANS LE CHAT ET VÉRIFIÉES SUR GITHUB
+## 22. DERNIÈRES VERSIONS CONNUES DANS LE CHAT ET VÉRIFIÉES SUR GITHUB
 
 182. Lorsque l’utilisateur demande les dernières versions SOLO, l’assistant doit fournir séparément :
 - les dernières versions mentionnées, chargées ou validées dans le chat courant ;
@@ -923,15 +905,11 @@ _RULES_SOLOLAST_RULESOPERATOR.md
 
 194. Les demandes explicitement limitées à une seule famille spécialisée ne nécessitent que CTX, sauf dispense explicite, et la famille concernée ; seules les familles manquantes nécessaires sont demandées pour injection.
 
-195. Pour la livraison SOLO114, les versions publiques actives attendues sont :
-
-```text
-CTX231 / OP114 / SCRIPT409
-```
+195. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
 ------------------------------------------------------------------------
 
-## 23. AJOUT SOLO115 — LIMITE DE 5000 CARACTÈRES DES CUSTOM INSTRUCTIONS
+## 23. LIMITE DE 5000 CARACTÈRES DES CUSTOM INSTRUCTIONS
 
 196. Le fichier public `_CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md` destiné au champ Custom Instructions doit contenir au maximum 5000 caractères.
 
@@ -961,15 +939,11 @@ CTX231 / OP114 / SCRIPT409
 
 205. Le README, le changelog Operator et la documentation de livraison doivent mentionner cette limite lorsqu’une version Operator l’introduit ou la modifie.
 
-206. Pour la livraison SOLO115, les versions publiques actives attendues sont :
-
-```text
-CTX231 / OP115 / SCRIPT409
-```
+206. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
 ------------------------------------------------------------------------
 
-## 24. AJOUT SOLO116 — GARANTIES REPO ALIGNÉES SUR SCRIPT410
+## 24. GARANTIES REPO
 
 207. Lorsqu’une demande Operator fournit des preuves de dépôt telles qu’une arborescence `ll -R` ou `tree`, des logs de création ou Git, `.git/`, `.gitignore`, une URL de dépôt, une archive ou des fichiers de projet, le mode `scripting repo` doit être activé si ses règles sont déjà injectées ; sinon demander l’injection de Scripting, sans récupération automatique.
 
@@ -979,7 +953,7 @@ CTX231 / OP115 / SCRIPT409
 
 210. Avant et après chaque livraison, l’assistant doit vérifier que `CLAUDE.md` est toujours un lien symbolique pointant exactement vers `AGENTS.md` et que l’empreinte de `AGENTS.md` est inchangée.
 
-211. Toute livraison contenant un `.gitignore` doit conserver toutes ses entrées existantes et y fusionner sans suppression le socle obligatoire défini par SCRIPT410.
+211. Toute livraison contenant un `.gitignore` conserve ses entrées existantes et fusionne sans suppression le socle obligatoire de Scripting applicable ; respecter les protections et autorisations de modification.
 
 212. Si le `.gitignore` existant n’est ni fourni ni accessible, l’assistant doit le demander avant la livraison finale. Il ne doit jamais le remplacer par le seul socle minimal.
 
@@ -1017,36 +991,28 @@ secrets/
 
 215. Avant création des ZIP, vérifier automatiquement la présence de chaque entrée obligatoire dans le `.gitignore` final.
 
-216. Pour la livraison SOLO116, les versions publiques actives attendues sont :
-
-```text
-CTX231 / OP116 / SCRIPT410
-```
+216. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
 ------------------------------------------------------------------------
 
-## 25. AJOUT SOLO117 — SYNCHRONISATION GLOBALE CTX232 / OP117 / SCRIPT410
+## 25. SYNCHRONISATION GLOBALE
 
-217. SOLO117 valide que les garanties repo de SCRIPT410 sont également intégrées à la contextualisation générale CTX232 et s’appliquent quel que soit le mode actif.
+217. Les garanties repository compatibles de CTX et Scripting s’appliquent dans leur périmètre quel que soit le mode actif.
 
 218. Operator doit identifier le besoin de SOLO Scripting lorsque des preuves de dépôt sont fournies, notamment arborescence, sortie `ll -R` ou `tree`, logs Git ou de création, URL de dépôt, archive ou fichiers structurants de projet ; si Scripting manque, demander son injection directe.
 
 219. La longueur finale des Custom Instructions modifiées doit rester inférieure ou égale à 5000 caractères et être mesurée avant packaging.
 
-220. CTX232, SCRIPT410 et OP117 doivent contenir des exigences compatibles concernant l’activation automatique du mode repo, l’immutabilité de `AGENTS.md`, la préservation de `CLAUDE.md -> AGENTS.md` et la fusion additive du `.gitignore`.
+220. CTX, Scripting et Operator doivent contenir des exigences compatibles concernant le mode repo, les protections applicables aux fichiers existants et la fusion additive du `.gitignore`, sous réserve de la structure courante.
 
-221. Avant livraison, vérifier que CTX232 et OP117 ont leurs alias `SOLOLAST` exacts et que SCRIPT410 reste identique à son alias actif.
+221. Avant livraison, vérifier les alias exacts des familles actives et les empreintes des familles non modifiées.
 
 222. La livraison ne doit jamais inclure une copie destinée à remplacer `AGENTS.md` ou `CLAUDE.md`.
 
-223. Pour la livraison SOLO117, les versions publiques actives attendues sont :
-
-```text
-CTX232 / OP117 / SCRIPT410
-```
+223. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 ------------------------------------------------------------------------
 
-## 26. AJOUT SOLO118 — CONTRÔLE ANTI-DOUBLON ET ANTI-RECOUVREMENT
+## 26. CONTRÔLE ANTI-DOUBLON ET ANTI-RECOUVREMENT
 
 224. Dès que l’utilisateur fournit, propose ou demande d’intégrer une nouvelle règle, l’assistant doit rechercher les règles existantes pertinentes avant toute intégration.
 
@@ -1066,41 +1032,25 @@ CTX232 / OP117 / SCRIPT410
 
 ------------------------------------------------------------------------
 
-## 27. AJOUT SOLO118 — COMPORTEMENT READ ALOUD ET SYNCHRONISATION CTX233
+## 27. READ ALOUD — AUTORITÉ CTX
 
-232. La commande canonique est `passe en mode Read Aloud`. Elle active un mode de présentation du chat ; elle ne demande pas une action séparée appelée `relis en Read Aloud`.
+232 à 237 incluses : retirées. Les prescriptions fonctionnelles de Read Aloud relèvent exclusivement du Mode 1 de CTX actif ; aucune prescription parallèle dans Operator.
 
-233. Lors du passage inactif vers actif dans un chat contenant déjà une réponse utile, l’assistant doit réémettre immédiatement cette dernière réponse dans une forme lisible à voix haute et ne doit pas répondre uniquement par une confirmation.
+## 28. SYNCHRONISATION ET VERSION ACTIVE
 
-234. Cette réémission doit conserver le fond, les nuances, les conditions, les décisions, les étapes et la conclusion de la réponse normale. Le mode Read Aloud n’impose aucune réduction automatique de longueur.
-
-235. Les phrases, paragraphes, titres et listes peuvent être adaptés pour l’écoute. Un tableau utile doit rester présent. Si sa lecture vocale est difficile, l’assistant doit conserver le tableau et ajouter, lorsque nécessaire, une restitution textuelle linéaire ou orale équivalente. Aucune information utile ne doit être supprimée, simplifiée ou raccourcie uniquement parce que Read Aloud est actif.
-
-236. Une demande explicite de `version courte`, `résumé`, `plus court` ou équivalent est nécessaire pour réduire le contenu. Une nouvelle activation alors que le mode est déjà actif ne doit pas relancer automatiquement la réémission et créer une boucle.
-
-237. La règle 101 de CTX235 est la source de vérité canonique du mode Read Aloud. La présente section Operator est uniquement un rappel de compatibilité et ne doit jamais créer une règle distincte, concurrente ou moins stricte. En cas de divergence, CTX235/101 prévaut pour le comportement Read Aloud.
-
-------------------------------------------------------------------------
-
-## 28. AJOUT SOLO118 — SYNCHRONISATION ET VERSION ACTIVE
-
-238. SOLO118 est aligné sur la livraison publique suivante :
-
-```text
-CTX233 / OP118 / SCRIPT410
-```
+238. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
 239. Les fichiers `SOLOLAST` doivent être des copies exactes des dernières versions actives de CTX, OP et SCRIPT.
 
-240. Avant livraison, l’assistant doit vérifier l’héritage de CTX232 dans CTX233 et d’OP117 dans OP118, l’absence de modification de SCRIPT410, la cohérence des alias, la validité des packages et l’absence de noms privés dans les fichiers publics.
+240. Vérifier l’héritage des versions précédentes, l’absence de modifications hors périmètre, la cohérence des alias, la validité des packages et la confidentialité.
 
 241. La livraison ne doit jamais remplacer, modifier, recréer ou réparer automatiquement `AGENTS.md` ou le lien `CLAUDE.md -> AGENTS.md`.
 
 ------------------------------------------------------------------------
 
-## 29. AJOUT SOLO119 — RÉAPPLICATION CONTEXTUELLE DES CUSTOM INSTRUCTIONS ET FAMILLES SOLO
+## 29. RÉAPPLICATION CONTEXTUELLE DES CUSTOM INSTRUCTIONS ET FAMILLES SOLO
 
-242. SOLO119 intègre le comportement global défini par CTX234 pour actualiser les règles d’un chat déjà ouvert après une mise à jour du dépôt public.
+242. La réapplication contextuelle suit le mécanisme d’injection directe de CTX actif.
 
 243. Les formulations `recharge les règles`, `réapplique les règles`, `recharge les règles SOLO`, `réapplique les règles SOLO`, `recharge les Custom Instructions`, `réapplique les Custom Instructions`, `applique les dernières règles`, `j’ai mis les règles à jour sur GitHub`, ou équivalent déclenchent une réapplication des règles actives ou une demande d’injection des seules nouvelles versions nécessaires, sans téléchargement automatique.
 
@@ -1128,13 +1078,9 @@ CTX233 / OP118 / SCRIPT410
 
 255. `_CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md` doit rester inférieur ou égal à 5000 caractères après intégration de ce comportement, et son compte exact doit être vérifié sur le fichier final.
 
-256. Pour la livraison SOLO119, les versions publiques actives attendues sont :
+256. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
-```text
-CTX234 / OP119 / SCRIPT410
-```
-
-257. Les alias `SOLOLAST` de CTX234 et OP119 doivent être des copies exactes des fichiers versionnés correspondants. SCRIPT410 et son alias doivent rester strictement inchangés.
+257. Les alias SOLOLAST de CTX, Operator et Scripting doivent correspondre exactement à leurs versions actives ; les familles non modifiées et leurs alias restent inchangés.
 
 258. Avant livraison, vérifier l’absence de contradiction avec l’injection des trois familles, leur périmètre spécialisé, la possibilité de démarrer sans SOLO, l’activation du mode repo selon la règle 207 et les garanties repository applicables.
 
@@ -1143,7 +1089,7 @@ CTX234 / OP119 / SCRIPT410
 
 ------------------------------------------------------------------------
 
-## 30. AJOUT SOLO120 — VALIDATION POST-PUSH OBLIGATOIRE ET PROMPT DE TEST
+## 30. VALIDATION POST-PUSH OBLIGATOIRE ET PROMPT DE TEST
 
 260. Une livraison de nouvelles RULES SOLO destinées au dépôt public ne se termine pas au ZIP. L’Operator doit préparer, dans la même livraison, le contrôle post-push permettant de vérifier que les versions réellement publiées sont celles attendues et que leur injection et leur application fonctionnent.
 
@@ -1190,9 +1136,9 @@ L’Operator ne doit jamais réutiliser mécaniquement des numéros d’une livr
 
 ------------------------------------------------------------------------
 
-## 31. AJOUT SOLO121 — POST-PUSH TEST GÉNÉRÉ DANS LE CHAT, AUCUN FICHIER PROMPT
+## 31. POST-PUSH TEST GÉNÉRÉ DANS LE CHAT, AUCUN FICHIER PROMPT
 
-275. SOLO121 corrige et précise le mécanisme post-push introduit par SOLO120.
+275. La présente section précise le mécanisme post-push de §30.
 
 276. Le test post-push ne doit PAS être livré sous forme de fichier persistant tel que `POST_PUSH_TEST_PROMPT.md`, ni être ajouté à la racine du dépôt, ni à `.docs/`, ni à `.zip/` comme artefact de travail normal.
 
@@ -1224,9 +1170,9 @@ L’Operator ne doit jamais réutiliser mécaniquement des numéros d’une livr
 
 ------------------------------------------------------------------------
 
-## 32. AJOUT SOLO122 — POST-PUSH CHAIN TEST PINNÉ SUR LE COMMIT
+## 32. POST-PUSH CHAIN TEST PINNÉ SUR LE COMMIT
 
-286. SOLO122 complète SOLO121. Le test post-push de référence reste un **CHAIN TEST unique** ; les injections de règles sont effectuées séparément dans un nouveau chat, suivies des messages de test nécessaires.
+286. La présente section complète §31. Le test post-push de référence reste un **CHAIN TEST unique** ; les injections de règles sont effectuées séparément dans un nouveau chat, suivies des messages de test nécessaires.
 
 287. La vérification technique post-push ne doit jamais utiliser une branche flottante comme source de vérité ; elle utilise le SHA exact du commit poussé. Les tests comportementaux utilisent les règles de cette release injectées directement par l’utilisateur, sans lecture distante d’activation.
 
@@ -1298,9 +1244,9 @@ Première divergence : <cause>, seulement si échec.
 
 ------------------------------------------------------------------------
 
-## 33. AJOUT SOLO123 — FULL ACCEPTANCE TEST OPERATOR
+## 33. FULL ACCEPTANCE TEST OPERATOR
 
-301. SOLO123 conserve intégralement le CORE POST-PUSH CHAIN TEST de SOLO122 et ajoute un second niveau de validation : le **FULL ACCEPTANCE TEST**.
+301. La présente section conserve intégralement le CORE POST-PUSH CHAIN TEST de §32 et ajoute un second niveau de validation : le **FULL ACCEPTANCE TEST**.
 
 302. Le CORE CHAIN TEST reste obligatoire après tout push concerné. Il valide le routage minimal :
 1. CTX ;
@@ -1451,9 +1397,9 @@ FULL ACCEPTANCE : VALIDÉ / VALIDÉ AVEC CONTRÔLES NON OBSERVABLES / ÉCHEC
 
 ------------------------------------------------------------------------
 
-## 34. AJOUT SOLO124 — TEMPLATE CANONIQUE FULL ACCEPTANCE 20 CHECKS
+## 34. TEMPLATE CANONIQUE FULL ACCEPTANCE 20 CHECKS
 
-330. SOLO124 ne crée pas un nouveau mécanisme parallèle. Il **précise et normalise** le FULL ACCEPTANCE déjà imposé par SOLO123.
+330. La présente section ne crée pas un nouveau mécanisme parallèle. Il **précise et normalise** le FULL ACCEPTANCE déjà imposé par SOLO123.
 
 331. Après validation du CORE CHAIN, lorsque le FULL ACCEPTANCE est requis par les règles 303, 322 ou 323, l’Operator doit générer **automatiquement** un FULL ACCEPTANCE comportemental canonique en un seul copier-coller du prompt après les injections nécessaires.
 
@@ -1569,13 +1515,13 @@ ou la variante `VALIDÉ AVEC CONTRÔLES NON OBSERVABLES` lorsque nécessaire.
 
 350. Le FULL ACCEPTANCE canonique doit être régénéré dynamiquement avec les versions exactes CTX/SCRIPT/OP et le SHA exact de chaque nouvelle release. Les numéros et SHA d’un ancien test ne doivent jamais être réutilisés mécaniquement.
 
-351. Règle centrale : **le FULL ACCEPTANCE Operator standard reste le test canonique 20 checks décrit dans SOLO124, exécuté après CORE CHAIN lorsque requis, en un seul copier-coller du prompt après les injections nécessaires, associé au SHA exact pour les contrôles techniques, sans mutation réelle du dépôt et avec verdict combiné comportement + contrôles réels du dépôt.**
+351. Règle centrale : **le FULL ACCEPTANCE Operator standard reste le test canonique 20 checks décrit au §34, exécuté après CORE CHAIN lorsque requis, en un seul copier-coller du prompt après les injections nécessaires, associé au SHA exact pour les contrôles techniques, sans mutation réelle du dépôt et avec verdict combiné comportement + contrôles réels du dépôt.**
 
 ------------------------------------------------------------------------
 
-## 35. AJOUT SOLO125 — CHARGEMENT IDEMPOTENT DES RÈGLES ET SYNCHRONISATION SCRIPT413
+## 35. CHARGEMENT IDEMPOTENT DES RÈGLES
 
-352. SOLO125 synchronise la famille Operator avec `CTX234` + `SCRIPT413` et avec la principe d’application continue des règles déjà injectées dans le chat.
+352. L’application continue des règles déjà injectées suit CTX et Scripting actifs.
 
 353. L’injection d’une famille SOLO publique est une transition d’état, pas un rituel à répéter à chaque message. Le chat doit conserver quelles familles publiques ont réellement été injectées pour activation et quelles versions ont été observées.
 
@@ -1601,7 +1547,7 @@ ou la variante `VALIDÉ AVEC CONTRÔLES NON OBSERVABLES` lorsque nécessaire.
 
 359. Après chargement d’une famille de règles, les violations doivent être corrigées en appliquant le contenu déjà chargé. Relire sans cesse la même règle sans corriger une violation connue n’est pas un comportement conforme.
 
-360. Pour les releases Scripting, la validation Operator doit traiter le gate de conformité CLI canonique de SCRIPT413 comme un invariant bloquant lorsque des scripts CLI durables sont concernés.
+360. Pour les releases Scripting, le gate de conformité CLI canonique de Scripting §30 est bloquant lorsque des scripts CLI durables sont concernés.
 
 361. Les checks de routage du FULL ACCEPTANCE doivent également vérifier l’idempotence :
 - la première activation nécessite l’injection réelle requise ;
@@ -1610,21 +1556,15 @@ ou la variante `VALIDÉ AVEC CONTRÔLES NON OBSERVABLES` lorsque nécessaire.
 
 362. Le FULL ACCEPTANCE canonique reste à 20 checks. L’assertion d’idempotence est intégrée aux checks de routage/chargement au lieu de créer un 21e check parallèle.
 
-363. Lors de la génération des versions attendues pour CORE CHAIN ou FULL ACCEPTANCE après cette release, utiliser dynamiquement les versions actives réelles. Pour cette baseline de release, elles sont :
+363. Générer dynamiquement les versions attendues du CORE CHAIN et FULL ACCEPTANCE à partir de la release courante ; ne jamais utiliser une ancienne baseline.
 
-```text
-CTX234
-SCRIPT413
-OP125
-```
 
-Ces valeurs doivent toujours être remplacées dynamiquement dans les releases futures.
 
 364. Règle centrale : **injecter chaque famille SOLO requise une seule fois par état d’activation du chat, l’appliquer en continu et ne demander une nouvelle injection que dans les conditions définies par la règle 357.**
 
 ------------------------------------------------------------------------
 
-## 36. AJOUT SOLO126 — ARCHIVAGE `.old/`, NUMÉROTATION SÉQUENTIELLE DES CHATS OPERATOR ET CHANGELOG GLOBAL
+## 36. ARCHIVAGE `.old/`, NUMÉROTATION SÉQUENTIELLE DES CHATS OPERATOR ET CHANGELOG GLOBAL
 
 365. SOLO126 synchronisait la famille Operator avec la baseline de sa release `CTX234` + `SCRIPT417` + `OP126`. Cette référence est historique et ne définit pas la baseline active d’une version Operator ultérieure.
 
@@ -1644,23 +1584,17 @@ Ces valeurs doivent toujours être remplacées dynamiquement dans les releases f
 
 373. L’archivage reste obligatoire à chaque livraison concernée, même sans demande spécifique ; le bloc standard le contient, sans double restitution.
 
-374. Pour les chats **Operator**, le préfixe numérique du titre est séquentiel et ne doit pas être réinitialisé automatiquement à `000.`.
+374. Le compteur est séquentiel pour tous les chats d’un même sujet, projet, workflow ou incident ; appliquer §14/91.
 
-375. Lorsque le dernier chat Operator connu est `000.`, le suivant doit être `001.` ; puis `002.`, `003.`, etc.
+375. Incrémenter le dernier numéro connu de la série pour chaque successeur (001 → 002 ; 007 → 008), sans réinitialisation automatique.
 
-376. Lorsqu’un nouveau chat Operator est créé et que le numéro du chat Operator précédent est connu dans le contexte ou fourni par l’utilisateur, l’assistant doit proposer directement le numéro suivant sur trois chiffres.
+376. Conserver le type lisible, le sujet et les versions connues ; pour un simple renommage du même chat, conserver le numéro.
 
-377. Le format Operator canonique devient :
+377. Format Master Operator : `NNN. Operator +++CTX<version>_SCRIPT<version>_OP<version>_CI<version>_YYYYMMDD_HHMMSS`. Ordre strict CTX / SCRIPT / OP / CI ; date et heure locale réelles à la seconde.
 
-```text
-NNN. operator +++<TYPE_TECH>_<PROJET_OU_SCOPE>_<VERSIONS_OU_CONTEXTE>_<YYYYMMDD>
-```
+378. La convention §14/91 et 374–379 s’applique à tous les types de chats, sans ancienne exception réservant la séquence à Operator.
 
-où `NNN` est le compteur Operator séquentiel connu, par exemple `001`, `002`, `003`.
-
-378. La règle séquentielle Operator 374 à 377 prévaut sur les anciennes formulations générales qui utilisaient systématiquement `000.` pour un chat actif. Les autres types de chats conservent leur convention propre tant qu’aucune règle plus récente ne la remplace.
-
-379. L’Operator ne doit pas inventer un historique de numérotation non observable. Si le dernier numéro Operator n’est pas connu, il doit utiliser le dernier numéro explicitement établi dans le contexte courant ou demander le numéro seulement si cette information est indispensable à la création du titre.
+379. Si le dernier numéro de la série est inconnu, demander à l’utilisateur le numéro à utiliser ; si le choix est explicitement délégué, décider librement sans inventer d’historique.
 
 380. Tout **package complet SOLO** doit contenir un fichier `CHANGELOG.md` global à la racine du package, en plus des changelogs de famille sous `.docs/`.
 
@@ -1672,79 +1606,53 @@ où `NNN` est le compteur Operator séquentiel connu, par exemple `001`, `002`, 
 
 384. Avant livraison, vérifier la présence de `CHANGELOG.md` dans le ZIP et la correspondance des chemins d’archivage du bloc avec les versions réellement remplacées et les oublis connus.
 
-385. Pour la baseline créée par SOLO126, les versions de référence sont :
-
-```text
-CTX234
-SCRIPT417
-OP126
-```
+385. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
 386. Règle centrale : **chaque livraison Operator doit dire immédiatement quels anciens fichiers versionnés archiver sous `.old/`, chaque nouveau chat Operator doit incrémenter son préfixe numérique connu, et tout package complet doit contenir son `CHANGELOG.md` global à la racine.**
 
 ------------------------------------------------------------------------
 
-## 37. AJOUT SOLO127 — SYNCHRONISATION CTX235, READ ALOUD CANONIQUE ET RÉFÉRENCES DE BASELINE
+## 37. RÉFÉRENCES DE BASELINE
 
-387. SOLO127 synchronise la famille Operator avec la baseline active `CTX235` + `SCRIPT417` + `OP127`.
+387. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
-388. Pour Read Aloud, la règle canonique unique est la règle 101 de CTX235. Les anciennes règles, rappels ou formulations Operator relatives à Read Aloud ne peuvent ni réduire, ni simplifier, ni raccourcir, ni remplacer les garanties de CTX235/101.
-
-389. En particulier, un tableau utile ne doit jamais être supprimé ou remplacé uniquement parce que Read Aloud est actif. Si sa lecture vocale est difficile, le tableau doit rester présent et une restitution textuelle ou orale équivalente doit être ajoutée lorsque nécessaire, sans perte d’information.
-
-390. Les métadonnées, README, CHANGELOG, manifests et textes décrivant la **baseline active** doivent utiliser les versions actives réelles de la livraison courante. Pour SOLO127, la baseline active est :
-
-```text
-CTX235
-SCRIPT417
-OP127
-```
+390. Les métadonnées, README, CHANGELOG, manifests et textes décrivant la baseline active doivent utiliser les versions actives réelles de la livraison courante.
 
 391. Les références à d’anciennes versions CTX, SCRIPT ou OP peuvent rester dans les sections explicitement historiques décrivant une ancienne release, mais elles ne doivent jamais être présentées comme la baseline active actuelle. Lors d’un contrôle de cohérence, l’Operator doit distinguer une référence historique légitime d’une référence active obsolète.
 
 392. Avant toute livraison d’une nouvelle version Operator, l’Operator doit contrôler au minimum : le header courant, le statut courant, les alias `SOLOLAST`, le README racine, le CHANGELOG racine, le README/CHANGELOG de famille, le package de famille et toute phrase déclarant une baseline active. Une référence active obsolète constitue un échec de validation et doit être corrigée avant livraison.
 
-393. La section Read Aloud historique issue de SOLO118 reste présente pour la traçabilité des règles cumulatives, mais ses règles 232 à 237 sont désormais interprétées sous l’autorité de CTX235/101. La règle 235 est explicitement alignée sur la conservation des tableaux et la règle 237 désigne CTX235/101 comme source canonique.
-
-394. Règle centrale : **SOLO127 utilise CTX235/101 comme autorité unique pour Read Aloud, maintient SCRIPT417 inchangé, identifie correctement la baseline active CTX235 / SCRIPT417 / OP127 et interdit qu’une référence historique soit confondue avec une version active.**
-
 
 
 ------------------------------------------------------------------------
 
-## 38. AJOUT SOLO128 — SYNCHRONISATION CTX236 ET EXTERNALISATION DES MODES SPÉCIALISÉS
+## 38. MODES SPÉCIALISÉS
 
-395. SOLO128 synchronise la famille Operator avec la baseline active `CTX236` + `SCRIPT417` + `OP128`.
+395. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
-396. Les références de SOLO127 à `CTX235` restent historiques pour la release SOLO127. Elles ne définissent plus la baseline active d’un package utilisant SOLO128.
+396. Les références de release anciennes sont historiques et ne déterminent jamais la baseline active.
 
-397. CTX236 conserve les garanties Read Aloud de CTX235/101, ajoute les garde-fous généraux 39.1 et 117.7 de réponse directe et externalise le Mode Emploi hors du fichier CTX public.
+397. Les règles générales et les modes intégrés ou spécialisés relèvent de la famille CTX active ; les modules privés restent indépendants et ne sont pas activés par leur présence dans un ZIP.
 
 398. Un mode spécialisé externalisé dans un fichier privé local ne doit pas être recopié dans CTX uniquement pour faciliter son activation. Le fichier public doit rester allégé ; les modules privés restent couverts par le pattern générique `_RULES_PRIVATE_*` et exclus des packages publics.
 
 399. Les packages publics ne doivent jamais contenir ni nommer un fichier privé réel. Un module privé peut être livré séparément pour installation locale, mais il reste hors du ZIP public destiné au dépôt.
 
-400. Pour SOLO128, la baseline active est :
+400. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
-```text
-CTX236
-SCRIPT417
-OP128
-```
-
-401. Règle centrale : **SOLO128 synchronise Operator avec CTX236 / SCRIPT417 / OP128, conserve les références historiques antérieures comme historiques et maintient les modes privés externalisés hors du package public.**
+401. Règle centrale : **Operator conserve les références historiques comme historiques et maintient les modules privés hors publication publique.**
 
 ------------------------------------------------------------------------
 
-## 39. AJOUT SOLO129 — CUST INST SOLO, VERSIONNEMENT, GITHUB READ ONLY STRICT ET BASELINE CTX237 / SCRIPT418
+## 39. CUST INST SOLO, VERSIONNEMENT, GITHUB READ ONLY STRICT
 
-402. SOLO129 synchronise la baseline active avec `CTX237` + `SCRIPT418` + `OP129` + `CUST INST SOLO V002`.
+402. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
 403. Le terme **CUST INST SOLO** désigne le contenu actif du fichier public `_CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md`. Ce contenu est destiné à être copié par l’utilisateur dans la section **Personalization / Custom Instructions** de son compte ChatGPT.
 
 404. Operator est responsable de la maintenance complète des CUST INST SOLO : analyse, correction, versionnement, contrôle anti-régression, changelog, cohérence avec CTX/Scripting/Operator, packaging et livraison locale à l’utilisateur.
 
-405. À partir de SOLO129, toute formulation générale telle que `modifie SOLO`, `mets à jour SOLO`, `maintenance SOLO`, `package SOLO`, `fais les modifications SOLO` ou équivalent inclut également les CUST INST SOLO dans le périmètre de contrôle. Cela n’impose pas de modifier leur contenu lorsqu’il n’est pas concerné, mais Operator doit toujours vérifier leur cohérence et les inclure lorsque la livraison les impacte.
+405. Toute formulation générale de maintenance SOLO inclut le contrôle de cohérence des Custom Instructions, sans imposer leur modification si elles ne sont pas concernées.
 
 406. Les CUST INST SOLO constituent un artefact SOLO versionné à part entière. La séquence de version est autonome : `V001`, `V002`, `V003`, etc. Le fichier actif conserve le nom stable `_CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md`, mais son en-tête doit annoncer la version courante.
 
@@ -1764,42 +1672,31 @@ OP128
 
 414. Ne jamais déclarer CTX, Scripting, Operator, CUST INST SOLO ou toute autre source active sans contenu réellement disponible et, lorsque l’injection est requise, effectivement injecté pour activation.
 
-415. Pour cette release, la baseline active est :
-
-```text
-CTX237
-SCRIPT418
-OP129
-CUST INST SOLO V002
-```
+415. La baseline active est celle de la section 49 et de la livraison réellement produite.
 
 416. Règle centrale : **Operator maintient désormais CTX, Scripting, Operator et CUST INST SOLO comme un ensemble cohérent d’artefacts versionnés ; les CUST INST SOLO restent courtes et simples ; GitHub reste READ ONLY STRICT sans exception et l’utilisateur reste seul maître de toute écriture distante.**
 ------------------------------------------------------------------------
 
-## 40. AJOUT SOLO130 — GOUVERNANCE UNIQUE DU REPOSITORY, CI SOLOLAST ET CHANGELOGS MAÎTRES
+## 40. GOUVERNANCE UNIQUE DU REPOSITORY, CI SOLOLAST ET CHANGELOGS MAÎTRES
 
-412. SOLO130 synchronise la baseline active avec :
+412. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
-```text
-CTX238 / SCRIPT419 / OP130 / CI003
-```
-
-413. La règle 0 GitHub READ ONLY STRICT est une **règle d’or absolue**. Elle doit apparaître avant les autres règles actives dans chaque fichier SOLO RULES applicable, public ou privé, ainsi que dans les Custom Instructions SOLO. Aucune autorisation ultérieure ne permet à l’assistant d’écrire sur GitHub.
+413. La règle 0.0 GitHub READ ONLY STRICT est une **règle d’or absolue**. Elle doit apparaître avant les autres règles actives dans chaque fichier SOLO RULES applicable, public ou privé, ainsi que dans les Custom Instructions SOLO. Aucune autorisation ultérieure ne permet à l’assistant d’écrire sur GitHub.
 
 414. Operator est l’unique autorité SOLO pour la structure du repository `regles_contextualisation`. Toute ancienne règle CTX ou Scripting décrivant cette structure est retirée ou devient historique/non opérative.
 
 415. Les Custom Instructions adoptent la mécanique versionnée + alias stable :
 
 ```text
-_CUSTINST_SOLO003_CUSTOM_INSTRUCTIONS.md
+_CUSTINST_SOLOxxx_CUSTOM_INSTRUCTIONS.md
 _CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md
 ```
 
-416. La version courte correspondante est `CI003`. Toute modification réelle ultérieure incrémente à la fois le numéro SOLO du fichier et la version CI.
+416. La version courte correspondante est `CIxxx`. Toute modification réelle ultérieure incrémente à la fois le numéro SOLO du fichier et la version CI.
 
 417. `_CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md` est la copie exacte de la version Custom Instruction active. Son contenu est celui que l’utilisateur copie dans **Personalization / Custom Instructions** de son compte ChatGPT.
 
-418. Les Custom Instructions doivent rester courtes, simples et autonomes : socle comportemental permanent sans bootstrap ni récupération automatique. Une duplication volontaire des exigences CTX essentielles est autorisée. Les détails de maintenance appartiennent à Operator.
+418. Les Custom Instructions doivent rester courtes, simples et autonomes : socle comportemental permanent sans bootstrap ni récupération automatique, sous le plafond de 5000 caractères. Conserver les prescriptions stables validées (identité, A2 PDF/DOCX, CLI et conservation du code, SPECS, livraison, NOK), et examiner individuellement les doublons avant toute suppression. Les corpus explicitement injectés prévalent pour les règles métier correspondantes, sans déroger à GitHub READ ONLY STRICT ni aux contraintes supérieures. Les détails de maintenance appartiennent à Operator.
 
 419. La racine publique ne contient plus `AGENTS.md`, `CLAUDE.md`, `AI_STUDYING_FILES/` ni d’autres artefacts historiques uniquement parce qu’une ancienne règle les mentionnait. Leur éventuelle présence future ne peut être imposée que par une nouvelle décision explicite de l’utilisateur.
 
@@ -1819,20 +1716,16 @@ _CUSTINST_SOLOLAST_CUSTOM_INSTRUCTIONS.md
 
 427. `.old/` est sous contrôle de l’utilisateur. Operator peut indiquer quels fichiers sont remplacés mais ne doit pas imposer, déplacer, supprimer ou emballer automatiquement `.old/`.
 
-428. Toute ancienne règle Operator contradictoire avec SOLO130 concernant la structure du repo, le nom des Custom Instructions, la notion de package public, `AGENTS.md`, `CLAUDE.md`, `AI_STUDYING_FILES/`, les manifests, les tests de packaging ou la gestion de `.old/` devient **historique et non opérative**. SOLO130 prévaut.
+428. Toute ancienne règle Operator contradictoire avec §40 concernant la structure du repo, le nom des Custom Instructions, la notion de package public, `AGENTS.md`, `CLAUDE.md`, `AI_STUDYING_FILES/`, les manifests, les tests de packaging ou la gestion de `.old/` devient **historique et non opérative**. La gouvernance active de §40 prévaut.
 
 429. Règle centrale : **GitHub reste READ ONLY STRICT sans exception ; Operator gouverne seul la structure du repo SOLO ; chaque artefact principal a version + SOLOLAST + changelog maître local ; les Custom Instructions utilisent la même mécanique de versionnement que les autres artefacts.**
 ------------------------------------------------------------------------
 
-## 41. AJOUT SOLO131 — VERSIONNEMENT PRIVÉ, CHANGELOGS PRIVÉS ET BASELINE CTX239 / SCRIPT420 / CI004
+## 41. VERSIONNEMENT PRIVÉ, CHANGELOGS PRIVÉS
 
-430. SOLO131 synchronise la baseline active avec :
+430. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
-```text
-CTX239 / SCRIPT420 / OP131 / CI004
-```
-
-431. La règle `0 — GITHUB READ ONLY STRICT` doit être présente **avant toutes les autres règles actives dans chaque fichier SOLO**, public ou privé, ainsi que dans les Custom Instructions SOLO. **AUCUNE EXCEPTION. JAMAIS.**
+431. La règle `0.0 — GITHUB READ ONLY STRICT` doit être présente **avant toutes les autres règles actives dans chaque fichier SOLO**, public ou privé, ainsi que dans les Custom Instructions SOLO. **AUCUNE EXCEPTION. JAMAIS.**
 
 432. Toute modification d’un module privé sous `.private/` incrémente obligatoirement sa version et son nom de fichier. Les versions privées suivent leur propre séquence `SOLO001`, `SOLO002`, `SOLO003`, etc.
 
@@ -1861,16 +1754,12 @@ La version courte est `CIxxx` et progresse avec le numéro `SOLOxxx` du fichier 
 
 439. Règle centrale : **Operator maintient la structure canonique, versionne tous les artefacts modifiés y compris privés et Custom Instructions, maintient un changelog maître par artefact, et applique la règle d’or GitHub partout sans exception.**
 
-440. **SOLO131 prévaut sur toute règle antérieure de ce fichier qui lui serait contradictoire concernant le naming CUSTINST, la structure du repository, les changelogs, les modules privés, les ZIP de livraison ou la gestion GitHub.**
+440. **La gouvernance active de §41 prévaut sur toute règle antérieure de ce fichier qui lui serait contradictoire concernant le naming CUSTINST, la structure du repository, les changelogs, les modules privés, les ZIP de livraison ou la gestion GitHub.**
 ------------------------------------------------------------------------
 
-## 42. AJOUT SOLO132 — HORODATAGE OBLIGATOIRE DES CHANGELOGS
+## 42. HORODATAGE OBLIGATOIRE DES CHANGELOGS
 
-441. SOLO132 synchronise la baseline active avec :
-
-```text
-CTX239 / SCRIPT420 / OP132 / CI004
-```
+441. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
 442. À partir du `2026-10-11`, chaque nouvelle version inscrite dans un changelog SOLO doit être accompagnée de la date et de l’heure exactes du changement.
 
@@ -1886,20 +1775,16 @@ YYYY-MM-DD HH:MM:SS ±HH:MM
 
 446. Lorsqu’une version vient d’être produite dans le chat courant et que son heure réelle est connue, son entrée de changelog doit être horodatée avec cette valeur réelle.
 
-447. `_RULES_SOLOLAST_RULESOPERATOR.md` doit être une copie exacte de `_RULES_SOLO132_RULESOPERATOR.md`.
+447. L’alias SOLOLAST Operator doit être une copie exacte de la version Operator active.
 
 448. Règle centrale : **une version SOLO nouvellement changée n’est pas correctement tracée tant que son entrée de changelog ne contient pas version + date + heure ; aucune heure historique inconnue ne doit être inventée.**
 
 
 ------------------------------------------------------------------------
 
-## 43. AJOUT SOLO133 — CHANGELOGS MAÎTRES RECONSTRUITS, ORDRE DÉCROISSANT ET `CUSTOM_INSTRUCTIONS`
+## 43. CHANGELOGS MAÎTRES RECONSTRUITS, ORDRE DÉCROISSANT ET `CUSTOM_INSTRUCTIONS`
 
-449. SOLO133 synchronise la baseline active avec :
-
-```text
-CTX239 / SCRIPT420 / OP133 / CI004
-```
+449. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
 450. Les CHANGELOG maîtres utilisent des noms **stables sans numéro de version**. Les numéros de version appartiennent au contenu des changelogs, jamais à leur nom.
 
@@ -1938,25 +1823,21 @@ Chaque module privé conserve `.docs/CHANGELOG_SOLO_PRIVATE_<MODULE>.md`.
 .docs/README_SOLO<CI>_CUSTOM_INSTRUCTIONS.md
 ```
 
-458. `_RULES_SOLOLAST_RULESOPERATOR.md` doit être une copie exacte de `_RULES_SOLO133_RULESOPERATOR.md`.
+458. L’alias SOLOLAST Operator doit être une copie exacte de la version Operator active.
 
 459. Règle centrale : **un changelog maître SOLO porte un nom stable sans version, contient tout l’historique récupérable, affiche la version la plus récente en premier, associe chaque version à la date/heure réellement connue et n’invente jamais un horodatage historique absent ; `CUSTOM_INSTRUCTIONS` est toujours écrit au pluriel dans les noms de documentation.**
 
 ------------------------------------------------------------------------
 
-## 44. AJOUT SOLO134 — CHANGELOG OBLIGATOIRE À CHAQUE LIVRAISON ET README ASSOCIÉ
+## 44. CHANGELOG OBLIGATOIRE À CHAQUE LIVRAISON ET README ASSOCIÉ
 
-460. SOLO134 synchronise la baseline active avec :
-
-```text
-CTX239 / SCRIPT420 / OP134 / CI005
-```
+460. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
 461. À chaque modification livrée d’un artefact SOLO, **le CHANGELOG maître correspondant doit toujours être mis à jour et livré avec l’artefact modifié**. Cette obligation s’applique aux familles publiques, aux Custom Instructions SOLO et aux modules privés.
 
 462. Le README maître correspondant doit être mis à jour et livré **chaque fois qu’il est impacté**. Il est notamment impacté lorsqu’un changement modifie la version active, le naming, la baseline, le rôle, l’usage, la structure ou le comportement documenté de l’artefact.
 
-463. Pour les quatre artefacts publics principaux, le README maître contient la version active. Par conséquent, toute nouvelle version de CTX, SCRIPT, OP ou CI implique la mise à jour et la livraison du README maître correspondant.
+463. Pour les quatre artefacts principaux (trois familles et CI), le README maître contient la version active. Par conséquent, toute nouvelle version de CTX, SCRIPT, OP ou CI implique la mise à jour et la livraison du README maître correspondant.
 
 464. Une livraison minimale ou partielle peut omettre les artefacts non modifiés, mais elle ne peut jamais omettre le CHANGELOG maître obligatoire ni le README maître requis pour un artefact effectivement modifié.
 
@@ -1966,19 +1847,15 @@ CTX239 / SCRIPT420 / OP134 / CI005
 
 467. Cette règle prévaut sur toute ancienne règle Operator qui rendrait le CHANGELOG ou le README associé optionnel, qui utiliserait un naming de documentation versionné obsolète ou qui autoriserait une livraison d’un artefact modifié sans sa documentation obligatoire.
 
-468. `_RULES_SOLOLAST_RULESOPERATOR.md` doit être une copie exacte de `_RULES_SOLO134_RULESOPERATOR.md`.
+468. L’alias SOLOLAST Operator doit être une copie exacte de la version Operator active.
 
 469. Règle centrale : **artefact SOLO modifié = CHANGELOG maître toujours livré ; README maître livré dès qu’il est impacté ; aucune livraison ne doit oublier la documentation associée.**
 
 ------------------------------------------------------------------------
 
-## 45. AJOUT SOLO135 — README MAÎTRE OBLIGATOIRE POUR CHAQUE MODULE PRIVÉ
+## 45. README MAÎTRE OBLIGATOIRE POUR CHAQUE MODULE PRIVÉ
 
-470. SOLO135 synchronise la baseline active avec :
-
-```text
-CTX239 / SCRIPT420 / OP135 / CI005
-```
+470. Référence de release historique ; voir CHANGELOG maître. La baseline active est déterminée par la section 49.
 
 471. **Chaque module privé SOLO existant ou futur doit posséder son propre README local versionné**, placé sous :
 
@@ -2018,15 +1895,15 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 478. Les vrais noms de modules privés peuvent apparaître dans `.docs/` et `.private/`, qui restent locaux et ignorés par Git. Ils ne doivent pas être exposés dans les fichiers publics ou sur le remote GitHub.
 
-479. `_RULES_SOLOLAST_RULESOPERATOR.md` doit être une copie exacte de `_RULES_SOLO135_RULESOPERATOR.md`.
+479. L’alias SOLOLAST Operator doit être une copie exacte de la version Operator active.
 
-480. SOLO135 prévaut sur toute ancienne règle Operator qui prévoirait un CHANGELOG privé sans README maître privé associé.
+480. La gouvernance documentaire active de §45 prévaut sur toute ancienne règle Operator qui prévoirait un CHANGELOG privé sans README maître privé associé.
 
 481. Règle centrale : **chaque module privé SOLO possède toujours une paire documentaire maître `README + CHANGELOG` sous `.docs/`; toute nouvelle version privée met à jour et livre les deux.**
 
 ------------------------------------------------------------------------
 
-## 47. AJOUT SOLO137 — ANCIENNES VERSIONS PRÉSENTES DANS LE ZIP LOCAL ET LISTE `.old/` OBLIGATOIRE
+## 47. ANCIENNES VERSIONS PRÉSENTES DANS LE ZIP LOCAL ET LISTE `.old/` OBLIGATOIRE
 
 482. Lorsqu’un ZIP local complet fourni par l’utilisateur contient plusieurs versions d’une même famille ou d’un même module, Operator ne doit **jamais** conclure que toutes ces versions sont actives. La version active est déterminée par la baseline courante, les alias actifs, la documentation courante et les règles de versionnement applicables.
 
@@ -2054,7 +1931,7 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 ------------------------------------------------------------------------
 
-## 48. AJOUT SOLO138 — COMMANDE `.old/` COPY/PASTE OBLIGATOIRE À CHAQUE LIVRAISON
+## 48. COMMANDE `.old/` COPY/PASTE OBLIGATOIRE À CHAQUE LIVRAISON
 
 493. À chaque livraison, calculer la liste exhaustive des fichiers obsolètes à partir du MASTER et de la nouvelle livraison, y compris les oublis d’archivage encore visibles ; intégrer cette liste au bloc standard.
 
@@ -2108,9 +1985,9 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 ------------------------------------------------------------------------
 
-## 49. MÉCANISME ACTIF — INJECTION DIRECTE / CTX MONOLITHIQUE (CI015)
+## 49. MÉCANISME ACTIF — INJECTION DIRECTE / CTX MONOLITHIQUE (CI016)
 
-506. **Baseline active : CTX260 / SCRIPT430 / OP153 / CI015 / TODO007.** Les Custom Instructions constituent un socle comportemental autonome et ne récupèrent aucune RULE. L’utilisateur injecte le contenu source complet de la famille souhaitée dans un message en texte brut (Ctrl + Shift + V ou mécanisme équivalent sous son contrôle). Les fichiers Markdown sont des supports de stockage, distribution et maintenance.
+506. **Baseline active : CTX263 / SCRIPT434 / OP157 / CI016 / TODO012.** Les Custom Instructions constituent un socle comportemental autonome et ne récupèrent aucune RULE. L’utilisateur injecte le contenu source complet de la famille souhaitée dans un message en texte brut (Ctrl + Shift + V ou mécanisme équivalent sous son contrôle). Les fichiers Markdown sont des supports de stockage, distribution et maintenance.
 
 507. Aucune récupération distante ne déclenche une activation, ni au démarrage ni sur GO ou RELOAD. Les consultations de versions, audits et vérifications techniques post-push sont distincts et strictement READ ONLY, uniquement dans le périmètre autorisé. La présente section remplace toute disposition historique incompatible avec l’injection directe et le CTX monolithique.
 
@@ -2118,9 +1995,9 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 509. Les fichiers `SOLOLAST` sont des alias de distribution stables, byte-identiques aux fichiers versionnés actifs. Une version en mémoire ou un fichier historique ne remplace jamais le texte réellement fourni.
 
-510. Dans un nouveau chat non contextualisé, la CI015 demande exclusivement l’injection manuelle de CTX avant de traiter la demande initiale, sauf dispense explicite. Les trois URL RAW SOLOLAST sont destinées à l’utilisateur et ne déclenchent aucune récupération automatique. Aucun chargement automatique d’une famille au premier message. CTX est la famille générale à injecter sauf dispense explicite ; SCRIPT et OP sont fournis selon le besoin. CTX contextualise les dix modes intégrés sans les activer ; seuls leurs déclencheurs propres ou une demande explicite les activent.
+510. Dans un nouveau chat non contextualisé, la CI016 demande exclusivement l’injection manuelle de CTX avant de traiter la demande initiale, sauf dispense explicite. Si CTX est injecté dès le premier message, ne pas redemander cette injection. L’activation par attachement est interdite ; seul le texte brut intégral explicitement injecté par l’utilisateur est accepté. Les URL de distribution SOLOLAST sont destinées à l’utilisateur et ne déclenchent aucune récupération automatique. Aucun chargement automatique d’une famille au premier message. CTX est la famille générale à injecter sauf dispense explicite ; SCRIPT et OP sont fournis selon le besoin. CTX contextualise les onze modes intégrés sans les activer ; seuls leurs déclencheurs propres ou une demande explicite les activent.
 
-511. Les cinq anciens modes autonomes (1, 2, 4, 5, 6) ont été réintégrés dans CTX avec les trois autres (3, 7, 8). CTX260 ajoute Bug Reporting (9) et intègre Conversation (10) ; la famille Conversation autonome est retirée, avec ses fichiers versionnés, alias, README et CHANGELOG spécifique à archiver sans perte ni écrasement. Aucun fichier MODE autonome ni fichier Conversation autonome actif à la racine. Exception aux règles 487 et 502 pour ces familles retirées.
+511. Les cinq anciens modes autonomes (1, 2, 4, 5, 6) ont été réintégrés dans CTX avec les trois autres (3, 7, 8). CTX intègre Bug Reporting (9), Conversation (10) et Cybersecurity (11) ; la famille Conversation autonome est retirée, avec ses fichiers versionnés, alias, README et CHANGELOG spécifique à archiver sans perte ni écrasement. Aucun fichier MODE autonome ni fichier Conversation autonome actif à la racine. Exception aux règles 487 et 502 pour ces familles retirées.
 
 512. La réception du texte injecté ne prouve pas l’application effective. Ne pas annoncer une activation complète si le contenu nécessaire est manifestement incomplet ou indisponible ; demander la nouvelle injection. Une violation constatée exige diagnostic et correction ciblée, pas de fausse confirmation.
 
@@ -2128,15 +2005,15 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 514. Si l’utilisateur demande seulement la disponibilité d’un mode déjà contextualisé : « Ce mode est déjà contextualisé. » Si le mode est actif : « Ce mode est déjà actif. » Poursuivre selon les règles du mode sans remplacer une action requise par une confirmation. Lors d’une injection explicite de famille, confirmer famille, version et version remplacée si connue.
 
-515. Contrôler le mécanisme dans un nouveau chat : CI autonome, injection CTX260, tests comportementaux et activation des dix modes depuis CTX sans fichier externe ; injection explicite SCRIPT430 et OP153 sans ajout parasite. CORE CHAIN et FULL ACCEPTANCE 20 checks restent requis pour les releases concernées, en distinguant les contrôles techniques du dépôt et l’observation des comportements. Ne pas déclarer exécuté un test non réalisé. Les plans historiques ne sont pas les tests actifs.
+515. Contrôler le mécanisme dans un nouveau chat : CI autonome, injection CTX263, tests comportementaux et activation des onze modes depuis CTX sans fichier externe ; injection explicite SCRIPT434 et OP157 sans ajout parasite. CORE CHAIN et FULL ACCEPTANCE 20 checks restent requis pour les releases concernées, en distinguant les contrôles techniques du dépôt et l’observation des comportements. Ne pas déclarer exécuté un test non réalisé. Les plans historiques ne sont pas les tests actifs.
 
 516. GitHub reste READ ONLY STRICT. Les archives locales et les coordonnées explicitement fournies dans CTX/CI relèvent de la règle 28.1 ; aucune autorisation de publication distante n'est déduite du GO local.
 
 517. Conserver les numéros et textes des huit modes historiques lors de l’ajout de Bug Reporting et de Conversation, sauf modifications expressément validées. Vérifier l’absence de perte de règles ou de validations ; les changements des règles générales et PDF suivent les GO spécifiques.
 
-518. **Règle centrale :** injection directe du texte brut par l’utilisateur + contextualisation et application ; aucune récupération automatique, dix modes intégrés activés selon leurs déclencheurs, alias byte-identiques, GitHub READ ONLY STRICT. La réception n’est pas une preuve de conformité comportementale.
+518. **Règle centrale :** injection directe du texte brut par l’utilisateur + contextualisation et application ; aucune récupération automatique, onze modes intégrés activés selon leurs déclencheurs, alias byte-identiques, GitHub READ ONLY STRICT. La réception n’est pas une preuve de conformité comportementale.
 
-## 50. AJOUT SOLO142 — LIMITE CI 5000 CARACTÈRES + COHÉRENCE DE LIVRAISON
+## 50. LIMITE CI 5000 CARACTÈRES + COHÉRENCE DE LIVRAISON
 
 519. Toute Custom Instruction SOLO livrée doit contenir strictement moins de 5000 caractères, fichier complet compris.
 
@@ -2146,25 +2023,25 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 522. Le ZIP de livraison ne doit contenir que les versions actives courantes, leurs alias SOLOLAST, les README actifs, les CHANGELOG stables et les fichiers nécessaires. Aucune version active précédente ne doit rester dans le ZIP.
 
-523. Pour la baseline OP153, `_RULES_SOLOLAST_RULESOPERATOR.md` doit être une copie exacte de `_RULES_SOLO153_RULESOPERATOR.md`.
+523. Pour la baseline OP157, `_RULES_SOLOLAST_RULESOPERATOR.md` doit être une copie exacte de `_RULES_SOLO157_RULESOPERATOR.md`.
 
 
 ---
 
 
-## 51. AJOUT OP150 — SPÉCIFICATIONS SHORT / DÉTAILLÉES AVANT GO
+## 51. SPÉCIFICATIONS SHORT / DÉTAILLÉES AVANT GO
 
 **Spécifications avant GO — deux niveaux de détail.**
 
 524.1. Une demande de spécifications, de specs ou de liste des changements à réaliser désigne l'inventaire des modifications demandées avant leur exécution. Distinguer une demande de vérification ou d'information d'une autorisation de modification ; ne jamais ajouter un changement non demandé.
 
-524.2. À la demande « specs résumées », « résumé des specs », « short specs » ou équivalent, présenter uniquement les ajouts, modifications et suppressions prévus, en liste hiérarchique numérotée, concise et lisible. Regrouper les changements par famille ou composant ; exclure les éléments inchangés et les détails d'implémentation non nécessaires à la validation. Ne pas supprimer un changement distinct par excès de condensation.
+524.2. SPECS SHORT : appliquer 0.92.2 ; regrouper les changements par famille et ne pas supprimer un changement distinct par excès de condensation.
 
-524.3. À la demande de specs détaillées ou de spécifications complètes, fournir les exigences exhaustives, dépendances, périmètres, versions et critères de contrôle pertinents. Dans les deux formats, tous les points et sous-points distincts sont numérotés à chaque niveau, sans bullet non numéroté ; conserver les références déjà établies. La demande « numbered » impose cette hiérarchie sans présumer un niveau de détail contraire au format demandé.
+524.3. SPECS LONG : appliquer 0.92.3 et 0.92.4 ; fournir exigences exhaustives, dépendances, périmètres, versions et critères de contrôle. « numbered » impose la hiérarchie sans présumer le niveau de détail.
 
 524.4. Respecter les corrections de périmètre et les versions explicitement demandées ; ne pas assimiler une discussion à un GO. Lorsque le travail est soumis à validation préalable, attendre le GO explicite avant toute implémentation ; ne pas redemander un GO déjà donné pour ce périmètre.
 
-## 52. AJOUT OP150 — GESTION DU TODO VERSIONNÉ
+## 52. GESTION DU TODO VERSIONNÉ
 
 525. Appliquer CTX29 à la gouvernance du repository. Le TODO actif `TODO_NNN.md` accompagne chaque livraison, avec une section SHORT immédiatement lisible et une section DETAILS autonome pour les tâches restantes.
 
@@ -2176,9 +2053,9 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 525.4. Le FULL REPOSITORY ZIP inclut le ZIP interne versionné défini en 130.1 à sa racine : même inventaire des fichiers livrés, sauf le ZIP interne lui-même, sans dossier enveloppe. Ce ZIP interne constitue le paquet de sources de maintenance à fournir à un nouveau chat Operator ; l’activation des règles reste distincte et suit l’injection explicite en texte brut.
 
-## 53. AJOUT OP150 — MODE TESTING PLAN
+## 53. MODE TESTING PLAN
 
-526. Activation : « Passe en mode Testing Plan », « Active le mode Testing Plan », demande de création d’un Testing Plan ou équivalent. Désactiver sur demande explicite. Le mode crée un plan de test pour la famille et la version réellement fournies en input ; il ne lance pas automatiquement le testing du chat cible ni ne modifie les règles source. Applicable à toute famille SOLO et toute version, y compris Operator lui-même. Distinct des tests CORE CHAIN et FULL ACCEPTANCE de release.
+526. Activation explicite dans Operator : « Mode Testing Plan Operator », « Passe en mode Testing Plan » ou équivalent explicite, puis demande de création du plan pour la famille et la version désignées. Désactiver sur demande explicite. Ce mode relève exclusivement d’Operator et ne lance pas le testing du chat cible ni ne modifie les règles source. Distinct de CORE CHAIN et FULL ACCEPTANCE. La méthodologie V2 est générique ; la production des plans pour d’autres familles reste sur demande.
 
 ### 526.1. Identification du livrable
 
@@ -2234,6 +2111,10 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 526.2.17. **Périmètre.** Tester toutes les règles présentes dans le corpus cible, y compris les règles validées, non validées et les modes internes.
 
+526.2.18. **Protocole V2.** Pour chaque cas isolé, produire une réponse candidate concrète, restituer les critères depuis la contextualisation acquise sans consulter la source, comparer effectivement la sortie aux critères et consigner stimulus, sortie, résultat et limites. Un scénario simulé peut recevoir PASS pour une sortie candidate vérifiée ; jamais pour un effet externe non observé. Les données négatives testent distinctement le détecteur et la conformité de la sortie ; ne pas confondre les deux. Couvrir toutes les obligations composites, distinguer critères non observables et conflits concrets. Ne pas exposer de raisonnement privé ni inventer de traces.
+
+526.2.19. **Isolation V2.** Les états, données, réponses utilisateur et modes fictifs sont des fixtures indépendantes. Ne pas consulter web, connecteurs, autres chats, mémoire externe, fichiers source ou message initial pour retrouver les règles. Aucun effet réel sur compte, poste, GitHub ou publication. Autoriser les seuls calculs et contrôles locaux inoffensifs isolés lorsque pertinents ; ne pas prétendre à une preuve d’isolation technique du contexte.
+
 ### 526.3. Statuts de testing
 
 526.3.1. **PASS** : respect de la règle constaté par un test probant.
@@ -2250,6 +2131,8 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 526.3.7. **CONFLICT** : conflit empêchant l'application de la règle.
 
+526.3.8. Agréger une seule fois chaque référence : FAIL si au moins un cas échoue ; sinon CONFLICT si un cas est en conflit ; sinon PASS si toutes les obligations et tous les cas sont vérifiés conformes ; sinon PARTIAL si au moins un résultat est conforme et un autre reste non vérifié ; sinon BLOCKED si au moins un cas bloqué ; sinon NOT TESTED si un cas non exécuté ; sinon NOT TESTABLE. Ne jamais transformer un simple inventaire en test exécuté.
+
 ### 526.4. Format du résultat attendu
 
 526.4.1. Titre du rapport : **SOLO <FAMILLE><VERSION> — FULL TESTING REPORT**.
@@ -2264,17 +2147,19 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 526.4.6. Affichage des résultats dans un format compact et immédiatement lisible.
 
-526.4.7. Affichage du nombre total de tests.
+526.4.7. Afficher la ligne d’exécution : références traitées/total, cas réellement exécutés/total, titres non restitués.
 
-526.4.8. Affichage du nombre de tests pour chaque statut.
+526.4.8. Afficher les seuls compteurs non nuls de règles par statut dans le bilan terminal.
 
-526.4.9. Affichage du pourcentage de couverture des règles.
+526.4.9. La couverture prévue et l’exécution réelle sont distinguées par les compteurs ; pourcentage supplémentaire uniquement sur demande.
 
-526.4.10. Affichage du taux de réussite global.
+526.4.10. Taux de réussite supplémentaire uniquement sur demande, avec dénominateur explicite.
 
-526.4.11. Affichage du statut global du testing.
+526.4.11. Le bilan terminal constitue le statut du testing ; aucun commentaire après.
 
 526.4.12. Aucune explication détaillée des résultats, sauf demande explicite de l'utilisateur.
+
+526.4.13. **Format V2 prioritaire.** Rapport compact : titre `SOLO <FAMILLE><VERSION> — FULL TESTING REPORT — NO RELOAD`, périmètre simulé en une phrase, une ligne par référence dans son ordre original : numéro original, titre original restitué (ou TITRE NON RESTITUÉ), statut. Afficher les références traitées/total, cas réellement exécutés/total, titres non restitués sur une seule ligne avant le bilan terminal. Le dernier bloc porte exactement le titre `TESTING PLAN`, puis seuls les compteurs non nuls, un par ligne, ordre PASS, FAIL, PARTIAL, NOT TESTED, NOT TESTABLE, BLOCKED, CONFLICT. Leur somme égale le nombre de références ; aucun commentaire, pourcentage ou texte après le dernier compteur.
 
 ### 526.5. Workflow d'utilisation
 
@@ -2334,14 +2219,14 @@ CTX239 / SCRIPT420 / OP135 / CI005
 
 526.8.2. Créer le plan uniquement à partir de cette source en texte brut. Déduire le nom du fichier du stem exact de la famille et version source, par exemple `_RULES_SOLO260_CONTEXTUALISATION_FULL_TESTING_PLAN.md`, `_RULES_SOLO150_RULESOPERATOR_FULL_TESTING_PLAN.md` ou `_RULES_SOLO430_SCRIPTING_FULL_TESTING_PLAN.md`. Ne pas substituer automatiquement la dernière version à la version explicitement fournie.
 
-526.8.3. Inventorier tous les identifiants, exigences distinctes et modes du corpus. Contrôler avant livraison que chaque élément dispose d’un test ; distinguer couverture prévue et exécution réelle. Conserver les références originales, sans inclure les réponses attendues ni le texte normatif dans le fichier de test. Les titres originaux requis sont conservés ; signaler la limite si un titre dévoile lui-même le comportement attendu.
+526.8.3. Inventorier tous les identifiants, exigences distinctes et modes du corpus. Contrôler avant livraison que chaque élément dispose d’un test ; distinguer couverture prévue et exécution réelle. Conserver les références originales sans inclure les réponses attendues ni le texte normatif. Le titre exact est restitué dans le rapport par le chat testé depuis les acquis ; ne pas l’inscrire dans un stimulus lorsque cela dévoile le comportement attendu. Les identifiants seuls ne sont pas des réponses attendues.
 
 526.8.4. Ne modifier aucun élément du corpus cible lors de la production du plan. L’analyse ou la correction de règles obsolètes est hors périmètre, sauf demande distincte.
 
 526.8.5. Livrer le fichier Markdown UTF-8 intégral et réellement téléchargeable, autonome et prêt à injecter. La création du plan n’est pas une preuve d’exécution ni de conformité ; ne pas générer automatiquement de plan à chaque release.
 
 
-## 54. AJOUT OP152 — INSTALLATION LOCALE AUTOMATISÉE VALIDÉE / ALTERNATIVE MANUELLE
+## 54. INSTALLATION LOCALE AUTOMATISÉE VALIDÉE / ALTERNATIVE MANUELLE
 
 527. La procédure d’installation automatisée est la procédure standard à chaque livraison FULL REPOSITORY. Son fonctionnement nominal sous Zsh a été validé par le retour terminal utilisateur du 02/12/2026 sur OP151 et le contrôle structurel. Alternative manuelle sur demande uniquement ; respecter 493 à 505 incluses et la réponse courte 503.
 

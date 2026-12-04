@@ -5,10 +5,41 @@ Author: Bruno DELNOZ
 Email: bruno.delnoz@protonmail.com
 Project: SOLO AI Rules by NoXoZ
 Family: REPOSITORY
-Version: CTX260 / SCRIPT430 / OP153 / CI015 / TODO007
-Date / Time: 2026-12-02 09:53:53 +01:00
+Version: CTX263 / SCRIPT434 / OP157 / CI016 / TODO012
+Date / Time: 2026-12-04 17:42:22 +01:00
 Status: LOCAL / ACTIF
 -->
+
+## CTX263 / SCRIPT434 / OP157 / CI016 / TODO012 — 2026-12-04 17:42:22 +01:00
+
+1. CI016 : socle permanent consolidé ; message initial préservé, GitHub 0.0, injection texte brut, priorité métier, identité, A2 PDF/DOCX, CLI, SPECS, livraison et NOK.
+2. SCRIPT434 : alias CLI immuables, HELP riche, autorisation préalable de maintenance du code, tests extensions adaptés.
+3. OP157 : synchronisation CI et baseline ; TODO012 : retrait 1.5 réalisé, tests résiduels en 2.8.4 ; les autres tâches restent ouvertes.
+4. CTX263, modules privés, prototypes et `.gitignore` conservés octet pour octet ; `/.bug_reporting/` déjà présent. Production locale uniquement.
+
+## CTX263 / SCRIPT433 / OP156 / CI015 / TODO011 — 2026-12-04 17:28:50 +01:00
+
+1. CTX263 : §0.4 convention séquentielle commune, horodatage réel à la seconde et ordre CTX/SCRIPT/OP/CI ; §27.65–27.67 génération PDF native, vectoriel et référence validée ; §28.3.6–28.3.12 portage DOCX natif et gate de rendu. Prototypes PDF 2 et DOCX V1.0.2 validés par utilisateur ; tests complémentaires non exécutés non déclarés PASS.
+2. SCRIPT433 : §22 convention complète commune à tous les chats ; ancienne convention concurrente remplacée par renvoi. Règles techniques inchangées.
+3. OP156 : §14, 154, 374–379 convention séquentielle commune et horodatage obligatoire ; références de baseline synchronisées. TODO011 : retrait des tâches 1.3, 1.4 et 1.9 sur décision utilisateur.
+4. CI015 et modules privés inchangés ; prototypes validés conservés ; tests complémentaires non exécutés.
+
+
+## CTX262 / SCRIPT432 / OP155 / CI015 / TODO010 — 2026-12-04 15:10:43 +01:00
+- CTX262 : socle harmonisé, Read Aloud, Rapport, Terminator Behavior, Bug Reporting, Conversation, Cybersecurity, couverture PDF A2 obligatoire.
+- SCRIPT432 / OP155 : socle commun, références actives génériques ; Operator Testing Plan V2 et règles de livraison conservées. CI015 inchangée ; TODO010 porte les validations différées.
+- Les modules locaux restent privés. Release exclusivement locale, aucune mutation distante ; contrôles fonctionnels différés.
+
+## CTX261 / SCRIPT431 / OP154 / CI015 / TODO009 — 2026-12-04 09:38:56+01:00
+1. OP154 : références actives synchronisées ; aucune modification fonctionnelle.
+2. CTX261, SCRIPT431, CI015, modules privés et §53 inchangés. TODO009 : références actualisées, tâche reportée conservée.
+3. Les six déplacements de la release précédente ont été confirmés par le retour terminal utilisateur ; le nouveau bloc archive OP153 et les artefacts intermédiaires encore présents.
+4. Livraison locale uniquement ; tests comportementaux non exécutés.
+
+## CTX261 / SCRIPT431 / OP153 / CI015 / TODO008 — 2026-12-02 16:30:32 +01:00
+1. CTX261 : autonomie documentaire Markdown/TXT, §28.1, §28.5 et §28.6 ; priorité Mode Rapport 2.19. PDF, DOCX et XLSX préservés.
+2. SCRIPT431 : clarification §33.1 sans modification des règles historiques. OP153, CI015 et modules privés inchangés.
+3. TODO008 : références de reprise actualisées ; tâche de Testing Plan CTX260 reportée conservée. Candidat local, synchronisation des références actives OP153 restante.
 
 ## CTX260 / SCRIPT430 / OP153 / CI015 / TODO007 — 2026-12-02 09:53:53 +01:00
 1. OP153 : réponse de release courte, lien unique et bloc Zsh installation + archivage ; liste et bloc manuel séparés supprimés du format standard.

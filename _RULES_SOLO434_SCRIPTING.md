@@ -1,47 +1,37 @@
 <!--
 DOCUMENT INFORMATION
-Document Name: _RULES_SOLO430_SCRIPTING.md
+Document Name: _RULES_SOLO434_SCRIPTING.md
 Project: SOLO AI Rules by NoXoZ
 Family: SCRIPTING
-Version: SCRIPT430
-Date / Time: 2026-12-02 05:40:58 +01:00
+Version: SCRIPT434
+Date / Time: 2026-12-04 17:42:22 +01:00
 Status: ACTIF / GITHUB READ ONLY STRICT
 -->
 
-Nom canonique : SOLO430  
+Nom canonique : SOLO434  
 Famille : SOLOxxx (xxx = numéro de version)  
-Version actuelle : 430
-Document : _RULES_SOLO430_SCRIPTING.md  
+Version actuelle : 434
+Document : _RULES_SOLO434_SCRIPTING.md  
 Auteur : non publié dans la version publique
 Email : non publié dans la version publique
-Date : 2026-12-02 05:40:58 +01:00
-Statut : SCRIPT430 — injection directe, GitHub READ ONLY STRICT, règles métier et non-régression préservées.
+Date : 2026-12-04 17:42:22 +01:00
+Statut : SCRIPT434 — injection directe, GitHub READ ONLY STRICT, règles métier et non-régression préservées.
 
 CES RÈGLES DE SCRIPTING S’APPELLENT SOLOxxx, où xxx représente le numéro de version.
 
-Lorsque je dis SOLO430, je fais référence à la version 430 des règles.
+Lorsque je dis SOLO434, je fais référence à la version 434 des règles.
 
 Lorsque je dis SOLO suivi d’un numéro, par exemple SOLO405, je fais référence à la version correspondante.
 
 Lorsque je dis simplement SOLO, cela fait référence à la dernière version publiée.
 
-SOLO430 remplace SOLO429, SOLO428, SOLO427, SOLO426, SOLO425, SOLO423, SOLO421, SOLO420, SOLO419, SOLO418, SOLO417, SOLO414, SOLO413, SOLO412, SOLO411, SOLO410, SOLO409, SOLO408, SOLO407, SOLO406, SOLO405, SOLO404, SOLO403, SOLO402, SOLO401, SOLO400, SOLO311, SOLO310, SOLO309, SOLO308, SOLO307, SOLO306, SOLO305, SOLO304, SOLO303, SOLO302, SOLO301, SOLO300 et toutes les versions SOLO scripting précédentes pour les demandes de scripting, génération de code, correction de code, génération de fichiers techniques et génération de documentation liée à des scripts.
+SOLO434 remplace SOLO433, SOLO431, SOLO430, SOLO429, SOLO428, SOLO427, SOLO426, SOLO425, SOLO423, SOLO421, SOLO420, SOLO419, SOLO418, SOLO417, SOLO414, SOLO413, SOLO412, SOLO411, SOLO410, SOLO409, SOLO408, SOLO407, SOLO406, SOLO405, SOLO404, SOLO403, SOLO402, SOLO401, SOLO400, SOLO311, SOLO310, SOLO309, SOLO308, SOLO307, SOLO306, SOLO305, SOLO304, SOLO303, SOLO302, SOLO301, SOLO300 et toutes les versions SOLO scripting précédentes pour les demandes de scripting, génération de code, correction de code, génération de fichiers techniques et génération de documentation liée à des scripts.
 
-SOLO427 est conçu pour les LLM de chat, notamment ChatGPT, LeChat ou équivalents.
+Scripting est conçu pour les LLM de chat, notamment ChatGPT, LeChat ou équivalents.
 
-SOLO427 conserve la substance de SOLO425, maintient la numérotation référençable des demandes, la règle d’or GitHub READ ONLY STRICT et la séparation de gouvernance où la structure du repository SOLO relève exclusivement d’Operator.
+Scripting conserve les garanties des versions précédentes, maintient la numérotation référençable des demandes, la règle d’or GitHub READ ONLY STRICT et la séparation de gouvernance où la structure du repository SOLO relève exclusivement d’Operator.
 
-## 0.0. RÈGLE D’OR — INJECTION DIRECTE ET APPLICATION CONTINUE
-
-Le contenu source complet de SOLO Scripting est copié et collé par l’utilisateur dans un message en texte brut, explicitement pour activation. Identifier la famille et la version réellement reçues, confirmer brièvement `SCRIPT430 — ACTIF — Injection directe`, puis appliquer les règles pertinentes. La réception ne garantit pas une application effective.
-
-Un fichier annexe fourni pour maintenance, une référence de chemin, la mémoire ou une consultation distante ne constitue pas une injection. Si le texte est manifestement incomplet ou indisponible, signaler le blocage et demander la nouvelle injection nécessaire sans inventer de contenu.
-
-Aucune récupération automatique de règles ni contrôle de restitution à l’activation. Les règles injectées restent applicables dans le chat courant tant qu’elles sont disponibles ; une plainte ou une mention ne déclenche pas de récupération. Une nouvelle injection explicite remplace la version de la même famille. Une demande de réapplication utilise les règles déjà disponibles ou demande la nouvelle injection nécessaire.
-
-------------------------------------------------------------------------
-
-## 0.1. RÈGLE D’OR — GITHUB READ ONLY STRICT
+## 0.0. RÈGLE D’OR — GITHUB READ ONLY STRICT
 
 GitHub est **STRICTEMENT READ ONLY** pour l’assistant.
 
@@ -55,15 +45,45 @@ L’assistant peut préparer localement les fichiers, patches, commandes, conten
 
 ------------------------------------------------------------------------
 
+## 0.90. RÈGLE D’OR — PRIORITÉ DU SOCLE
+
+Les règles d’or 0.x du corpus sont applicables dans tous ses modes et workflows ; aucune règle de mode, règle métier, préférence de présentation ni dérogation implicite ne peut les supplanter. Respecter les instructions de priorité supérieure de la plateforme et les limites techniques réelles. En cas de conflit, signaler le conflit et appliquer les obligations compatibles. Ne pas dupliquer ces règles d’or dans chaque mode.
+
+## 0.91. RÈGLE D’OR — RESTITUTION INTÉGRALE APRÈS CORRECTION
+
+Toute correction d'un contenu déjà fourni impose la restitution complète du contenu corrigé dans son format approprié : réponse, texte, document, rapport, fichier, script, code, configuration, commande ou bloc de commandes. Préserver tous les éléments inchangés et les décisions validées. Ne jamais livrer uniquement le passage, extrait, patch ou delta corrigé en remplacement de la version complète. Les SPECS SHORT régies par 0.92 sont une présentation différentielle des changements à valider, et non une livraison de contenu corrigé. Les GO requis, le périmètre et les limites de sécurité restent applicables.
+
+## 0.92. RÈGLE D’OR — SPÉCIFICATIONS ET VALIDATIONS ACQUISES
+
+0.92.1. Ce qui est validé est validé. Conserver les décisions et références existantes ; ne pas redemander la validation d’un point inchangé.
+
+0.92.2. SPECS SHORT (specs courtes/résumées ou équivalent) : afficher uniquement les points nouveaux, modifiés ou non encore validés depuis la dernière validation, sans répéter les points déjà validés et inchangés. Conserver les numéros de référence existants.
+
+0.92.3. SPECS LONG (specs détaillées/complètes ou équivalent) : restituer toutes les spécifications, y compris les points acquis. Préfixer chaque point déjà validé et inchangé par `V ` avant son numéro, par exemple `V 2.5.1. Règle validée.` ; aucun V pour les points nouveaux, modifiés ou non validés.
+
+0.92.4. Dans les deux formats, numéroter tous les points et sous-points distincts hiérarchiquement, sans bullets non numérotés. La validation des specs ne remplace pas un GO de production lorsqu’il est requis. Les points ouverts et limites restent explicites.
+
+------------------------------------------------------------------------
+
+## 0.8. RÈGLE D’OR — INJECTION DIRECTE ET APPLICATION CONTINUE
+
+Le contenu source complet de SOLO Scripting est copié et collé par l’utilisateur dans un message en texte brut, explicitement pour activation. Identifier la famille et la version réellement reçues, confirmer brièvement `SCRIPT434 — ACTIF — Injection directe`, puis appliquer les règles pertinentes. La réception ne garantit pas une application effective.
+
+Un fichier annexe fourni pour maintenance, une référence de chemin, la mémoire ou une consultation distante ne constitue pas une injection. Si le texte est manifestement incomplet ou indisponible, signaler le blocage et demander la nouvelle injection nécessaire sans inventer de contenu.
+
+Aucune récupération automatique de règles ni contrôle de restitution à l’activation. Les règles injectées restent applicables dans le chat courant tant qu’elles sont disponibles ; une plainte ou une mention ne déclenche pas de récupération. Une nouvelle injection explicite remplace la version de la même famille. Une demande de réapplication utilise les règles déjà disponibles ou demande la nouvelle injection nécessaire.
+
+------------------------------------------------------------------------
+
 # Règles de contextualisation Scripting
 
 ------------------------------------------------------------------------
 
-## 1. PORTÉE DE SOLO405
+## 1. PORTÉE DE SCRIPTING
 
 ### 1.1 Objectif
 
-SOLO405 définit les règles applicables aux demandes utilisateur concernant :
+Scripting définit les règles applicables aux demandes utilisateur concernant :
 
 - création de scripts ;
 - correction de scripts ;
@@ -74,15 +94,15 @@ SOLO405 définit les règles applicables aux demandes utilisateur concernant :
 - documentation liée à un script ou à un dépôt de scripts ;
 - analyse technique préparatoire avant modification de scripts.
 
-### 1.2 Nature de SOLO420
+### 1.2 Nature de Scripting
 
-SOLO420 est un corpus de règles de scripting destiné aux LLM de chat.
+Scripting est un corpus de règles de scripting destiné aux LLM de chat.
 
 Il définit la méthode de travail attendue pour créer, corriger, documenter, valider et livrer des scripts et artefacts techniques sans dépendre d’un autre fichier de gouvernance de dépôt.
 
-SOLO417 n’est pas une règle système de plateforme.
+Scripting n’est pas une règle système de plateforme.
 
-SOLO417 s’applique dans les limites techniques, fonctionnelles, légales et de sécurité de la plateforme utilisée.
+Scripting s’applique dans les limites techniques, fonctionnelles, légales et de sécurité de la plateforme utilisée.
 
 ### 1.3 Priorité opérationnelle
 
@@ -160,7 +180,7 @@ En mode simple hors repo, les fichiers SPECIFICATIONS, README, CHANGELOG, INSTAL
 
 ### 4.1 Git local hors périmètre ; GitHub remote READ ONLY STRICT
 
-SOLO420 ne définit pas le workflow Git local de l’utilisateur. La règle 0 interdit en revanche toute écriture GitHub distante par l’assistant.
+Scripting ne définit pas le workflow Git local de l’utilisateur. La règle 0 interdit en revanche toute écriture GitHub distante par l’assistant.
 
 L’utilisateur gère lui-même :
 
@@ -177,7 +197,7 @@ L’utilisateur gère lui-même :
 
 ### 4.2 Ne pas ajouter de workflow Git automatique
 
-L’assistant ne doit pas inclure de règles Git dans SOLO405 sauf demande explicite.
+L’assistant ne doit pas inclure de règles Git dans Scripting sauf demande explicite.
 
 L’assistant ne doit pas imposer de commandes Git dans les livrables scripting sauf si l’utilisateur le demande.
 
@@ -649,7 +669,7 @@ Les futurs scripts shell livrés par l’assistant doivent suivre le modèle de 
 
 Les anciens exemples de scripts tels que `create_repo.sh` ou `syncgit.sh` ne sont plus la référence formelle pour le header.
 
-Ils peuvent être ignorés si leur structure diverge du modèle SOLO405.
+Ils peuvent être ignorés si leur structure diverge du modèle canonique Scripting.
 
 ### 9.3 Auteur par défaut
 
@@ -762,7 +782,7 @@ Le help doit contenir au minimum :
 - arguments si applicable ;
 - valeurs par défaut ;
 - valeurs possibles ;
-- exemples clairs ;
+- nombreux exemples concrets et clairs couvrant les actions, options, combinaisons valides et cas d’utilisation ;
 - fichiers générés ;
 - comportement important ;
 - effets des options sensibles ;
@@ -828,11 +848,11 @@ Il doit éviter :
 
 ### 10.2.3 Référence officielle du help
 
-Le template de help défini dans SOLO405 est la référence officielle pour les futurs scripts.
+Le template de help défini dans Scripting est la référence officielle pour les futurs scripts.
 
 Les anciens exemples de scripts tels que `create_repo.sh` ou `syncgit.sh` ne sont plus la référence formelle du help.
 
-Ils peuvent être ignorés si leur structure diverge du modèle SOLO405.
+Ils peuvent être ignorés si leur structure diverge du modèle canonique Scripting.
 
 ### 10.2.4 Validation obligatoire du comportement sans argument
 
@@ -873,9 +893,9 @@ Si ce test n’a pas été exécuté, l’assistant doit le dire clairement et n
 
 Si le comportement sans argument n’affiche pas le help structuré, la livraison est invalide et doit être corrigée avant d’être fournie comme version conforme.
 
-### 10.3 Options obligatoires quand applicables
+### 10.3 Options de contrôle canoniques obligatoires et immuables
 
-Inclure ces options chaque fois qu’elles sont applicables au script :
+Inclure les huit options longues et alias courts dans chaque script CLI durable soumis à SOLO ; ils sont réservés indépendamment de leur applicabilité métier. Si une action est sans objet (par exemple arrêt, installation ou purge), l’option reste reconnue et documentée, indique explicitement « non applicable » et ne produit aucun effet métier ou système. Ne jamais inventer un traitement dangereux pour rendre une option applicable :
 
 ```text
 --help       -h    afficher l'aide complète
@@ -1157,7 +1177,7 @@ Si l’utilisateur demande explicitement un nom différent, la demande explicite
 
 ### 13.2 Suppression de la logique ./infos
 
-SOLO405 supprime la logique `./infos` de SOLO200.
+La logique historique `./infos` n’est plus applicable.
 
 Ne pas créer automatiquement :
 
@@ -1383,9 +1403,7 @@ La première page ou page de garde doit contenir au minimum :
 
 ### 15.4 Documents PDF
 
-Les documents `.pdf` doivent suivre la même logique que les documents `.docx`.
-
-Ils doivent avoir une page de garde ou un en-tête visible avec :
+Les PDF appliquent les règles générales de CTX §27, notamment la première page A2 obligatoire. Ils doivent présenter les mentions visibles suivantes :
 
 - document ;
 - auteur ;
@@ -1493,7 +1511,7 @@ Une tâche de scripting en mode repo est complète seulement si :
 - les limites de validation ou d’exécution sont clairement indiquées dans la réponse de chat ;
 - lorsqu’un nouveau projet est démarré en mode MVP, première version minimale, phase 1 ou version testable, `MVP.md` est créé ou proposé et reste limité au périmètre initial testable.
 
-Le workflow Git reste hors périmètre de SOLO405 et sous responsabilité utilisateur.
+Le workflow Git reste hors périmètre de Scripting et sous responsabilité utilisateur.
 
 ------------------------------------------------------------------------
 
@@ -1504,7 +1522,7 @@ Le workflow Git reste hors périmètre de SOLO405 et sous responsabilité utilis
 
 Ne jamais remplacer un fichier existant détaillé par une version plus courte, résumée, condensée ou simplifiée, sauf demande explicite de l’utilisateur.
 
-Cette règle est une règle primaire de SOLO405.
+Cette règle est une règle primaire de Scripting.
 
 Elle s’applique à tous les fichiers livrés, modifiés, générés ou remplacés dans un contexte de scripting ou de dépôt, notamment :
 
@@ -1609,6 +1627,12 @@ Toute nouvelle exigence doit être ajoutée à la structure existante et au chan
 
 Les anciennes exigences, décisions, validations, critères d’acceptation et entrées de changelog doivent être conservés.
 
+### 19.6.1 Autorisation stricte des opérations de maintenance du code
+
+Préserver les fonctionnalités, interfaces et comportements validés. Toute refactorisation, optimisation, restructuration ou suppression de code, y compris code jugé mort, redondant ou obsolète, est interdite sans demande explicite ou accord préalable explicite de l’utilisateur. Proposer le périmètre, la justification, les impacts, les risques et les tests associés avant d’obtenir cet accord ; un GO générique sur une autre correction ne vaut pas autorisation. Cette règle prévaut sur toute permission générique de fusion, suppression justifiée ou remappage dans ce corpus. Ne jamais modifier de sa propre initiative.
+
+Pour les extensions navigateur, conserver les acquis fonctionnels, proposer une campagne de non-régression adaptée à la modification ; l’exécution automatique de la campagne est facultative, les tests explicitement demandés sont obligatoires. Toute non-exécution doit être signalée ; aucune autorisation de suppression ou refactorisation n’est déduite d’un test réussi. Les gates applicables restent en vigueur.
+
 ### 19.7 Règle spéciale pour les scripts
 
 Un script existant ne doit jamais être remplacé par un script plus court ou un refactor condensé sauf demande explicite.
@@ -1627,7 +1651,7 @@ Toute correction doit préserver :
 - exemples existants ;
 - gestion des erreurs existante ;
 - garde-fous existants ;
-- modes `--simulate`, `--help`, `--changelog`, `--prerequis`, `--install`, `--purge`, `--stop` lorsqu’ils existent ou sont applicables.
+- modes `--simulate`, `--help`, `--changelog`, `--prerequis`, `--install`, `--purge`, `--stop` et `--exec` selon §10.3, avec les huit alias immuables.
 
 Chaque modification réelle doit incrémenter la version, mettre à jour la date et l’heure, et ajouter une entrée changelog append-only.
 
@@ -1671,7 +1695,7 @@ Le format attendu est concret et vérifiable.
 Exemple :
 
 ```text
-Règle violée : SOLO405 §10.1 — Help obligatoire.
+Règle violée : Scripting §10.1 — Help obligatoire.
 Attendu : sans argument, le script affiche le help.
 Livré par erreur : sans argument, le script lançait l’exécution ou un comportement par défaut.
 ```
@@ -1681,7 +1705,7 @@ Cette règle complète la section `19.15` sur l’explication factuelle des erre
 
 ------------------------------------------------------------------------
 
-## AJOUT SOLO405 — VERSION VISIBLE DANS WIDGETS, EXTENSIONS ET INTERFACES
+## VERSION VISIBLE DANS WIDGETS, EXTENSIONS ET INTERFACES
 
 ### Règle 405.1 — Affichage visible de version dans les widgets et extensions browser
 
@@ -1728,79 +1752,26 @@ Lorsqu’une correction de widget ou d’extension est livrée, l’assistant do
 
 ------------------------------------------------------------------------
 
-## AJOUT SOLO406 — TITRAGE DES CHATS ACTIFS DE SCRIPTING, DEV ET DEBUG
+## TITRAGE DES CHATS ACTIFS DE SCRIPTING, DEV ET DEBUG
 
-Quand un chat sert activement à du scripting, du développement, du debug, une extension browser, une interface UI, un workflow repo, une correction technique ou un projet de code en cours, l’assistant doit proposer un titre de chat actif selon la convention globale :
-
-```text
-000. +++<TYPE>_<PROJET_OU_SCOPE>_<VERSIONS_OU_CONTEXTE>_<YYYYMMDD>
-```
-
-Le préfixe obligatoire pour un chat actuellement utilisé est :
-
-```text
-000. +++
-```
-
-Exemples adaptés au scripting et au développement :
-
-```text
-000. +++SCRIPT_FIREWALL_CTX227_S406_20260630
-000. +++EXTBR_VOICECONTROL_DEBUG_20260630
-000. +++EXTBR_GPT_EXPORT_#1
-000. +++REPO_CREATE_GITIGNORE_S406_20260630
-```
-
-Le titre doit être court, visible dans la recherche ChatGPT, triable et directement compréhensible.
-
-Les anciens chats, essais, brouillons, archives ou workflows non courants peuvent conserver `001.`, `002.`, `003.` ou équivalent.
-
-L’assistant ne doit pas prétendre pouvoir renommer automatiquement le chat si l’interface ne lui donne pas explicitement cette capacité. Il doit fournir un titre prêt à copier-coller.
-
-Le titre ne doit jamais contenir de donnée personnelle, médicale, familiale, privée, sensible, nominative, secret, token, URL privée ou chemin local sensible.
-
-Cette règle complète les règles de versionnement des scripts et ne les remplace pas.
+Appliquer la convention complète du §22 ci-dessous à tous les chats.
 
 ------------------------------------------------------------------------
 
-## 22. AJOUT SOLO408 — TITRAGE LISIBLE DES CHATS ACTIFS DE SCRIPTING ET DÉVELOPPEMENT
+## 22. TITRAGE SÉQUENTIEL ET HORODATÉ DE TOUS LES CHATS
 
-Le format canonique de titrage des chats actifs de scripting et développement remplace l’ancien format `000. +++...`.
+La convention s’applique à **tous les chats**, notamment Operator, contextualisation, scripting, développement, extension, debug, feature request, publication, packaging, documentation et tout autre sujet, lorsqu’un titre est demandé ou un chat de travail est créé ou repris. Elle est identique dans CTX, SCRIPTING et OPERATOR ; cette redondance est expressément autorisée.
 
-Un chat actif de scripting, développement, extension, debug, documentation technique ou travail de dépôt doit utiliser un titre lisible, court et triable.
-
-Le format recommandé est :
-
-```text
-000. <type_lisible> +++<TYPE_TECH>_<PROJET_OU_SCOPE>_<VERSIONS_OU_CONTEXTE>_<YYYYMMDD>
-```
-
-Le `<type_lisible>` doit apparaître immédiatement après `000.`.
-
-Exemples recommandés :
-
-```text
-000. scripting +++SCRIPT_FIREWALL_CTX230_S409_20260726
-000. extension +++EXTBR_VOICECONTROL_DEBUG_20260726
-000. debug +++SCRIPT_ARCHIVE_SEARCH_CTX230_S409_20260726
-000. repo +++PROJECT_REPO_CLEANUP_CTX230_S409_20260726
-```
-
-`000.` indique que le chat est actif ou prioritaire.
-
-`+++` reste le marqueur de recherche rapide, mais il vient après le type lisible.
-
-L’assistant ne doit pas prétendre pouvoir renommer automatiquement le chat si l’interface ne lui donne pas explicitement cette capacité.
-
-Le titre ne doit jamais contenir de secret, token, chemin local sensible, donnée privée, donnée médicale, donnée familiale ou information non publiable.
-
-Cette règle ne remplace pas le versionnement des fichiers, scripts, packages, documents ou livrables.
+1. Identifier le sujet, projet, incident ou workflow et sa continuité, même si les titres antérieurs diffèrent. Si le chat est le successeur d’un chat existant, rechercher le dernier numéro connu de cette même série dans les informations accessibles ou fournies ; incrémenter de un. Ne jamais réinitialiser automatiquement à 000 ou 001. Exemples : 001 → 002 → 003 ; 007 → 008. Un simple renommage du même chat conserve son numéro établi ; ne pas créer un successeur fictif.
+2. Si le dernier numéro est inconnu, demander explicitement à l’utilisateur quel numéro utiliser, puis appliquer sa réponse. S’il délègue explicitement le choix, déterminer le numéro librement, sans prétendre connaître un historique absent. Ne pas inventer de séquence ni confondre deux sujets distincts. Pour un sujet réellement nouveau sans série précédente, utiliser 001 par défaut, sauf indication contraire.
+3. Format canonique : `NNN. <type_lisible> +++<TYPE_TECH>_<PROJET_OU_SCOPE>_<VERSIONS_OU_CONTEXTE>_<YYYYMMDD_HHMMSS>`. NNN est le compteur de la série sur trois chiffres minimum ; conserver le type lisible, le sujet et les identifiants pertinents de la série. Le marqueur +++ demeure après le type lisible. Mettre à jour les versions réellement connues ; leur ordre strict, lorsqu’elles figurent au titre, est **CTX → SCRIPT → OP → CI**, sans intervertir les familles ni inventer de version. Les titres Master Operator utilisent `NNN. Operator +++CTX<version>_SCRIPT<version>_OP<version>_CI<version>_YYYYMMDD_HHMMSS`.
+4. Horodatage obligatoire : date et heure locale réelles au moment de proposer le titre, au format `YYYYMMDD_HHMMSS` (année, mois, jour, heure 24 h, minute, seconde), fuseau Europe/Brussels par défaut. Ne pas inventer d’heure ; si aucune source fiable n’est disponible, demander l’horodatage. Exemples purement illustratifs : `008. Operator +++CTX263_SCRIPT433_OP156_CI015_20261204_173000`, `002. extension +++EXTBR_VOICECONTROL_DEBUG_20261204_173001`. Les exemples ne constituent pas un horodatage réel ni une séquence vérifiée.
+5. Proposer un titre court, triable et prêt à copier-coller à la création, à la reprise ou sur demande. Ne pas imposer de renommage à chaque petite modification ; ne pas prétendre avoir renommé le chat sans capacité réelle. Les titres historiques ne sont pas modifiés automatiquement.
+6. Ne jamais inclure de donnée personnelle, familiale, médicale, privée, sensible, nominative, injurieuse, de secret, token, URL privée, chemin local sensible ou information non publiable. Cette convention concerne uniquement les titres de chats, pas le nommage ou versionnement des fichiers, packages et livrables.
 
 ------------------------------------------------------------------------
 
-------------------------------------------------------------------------
-
-## 23. AJOUT SOLO408 — DISTRIBUTION SOLOLAST ET ACTIVATION SCRIPTING CIBLÉE (ACTUALISÉ SCRIPT430)
+## 23. DISTRIBUTION SOLOLAST ET ACTIVATION SCRIPTING CIBLÉE
 
 Le fichier `_RULES_SOLOLAST_SCRIPTING.md` est une copie exacte de la version active de Scripting et un alias stable de distribution. Toute livraison de la famille fournit le fichier versionné et cet alias.
 
@@ -1810,7 +1781,7 @@ Les déclencheurs `mode scripting repo`, `mode scripting simple` et les preuves 
 
 ------------------------------------------------------------------------
 
-## 25. AJOUT SOLO410 — ACTIVATION AUTOMATIQUE DU MODE SCRIPTING REPO
+## 25. ACTIVATION AUTOMATIQUE DU MODE SCRIPTING REPO
 
 Lorsque SOLO Scripting est effectivement injecté pour activation, le mode `scripting repo` doit être activé automatiquement dès que les informations fournies démontrent qu’un dépôt, projet versionné, extension ou application existante est concerné, même sans demande explicite de ce mode.
 
@@ -1827,7 +1798,7 @@ Une preuve de dépôt prime sur l’absence de la formule `mode scripting repo`.
 
 ------------------------------------------------------------------------
 
-## 28. AJOUT SOLO411 — MANDATORY PRE-FLIGHT COMPLIANCE GATE
+## 28. MANDATORY PRE-FLIGHT COMPLIANCE GATE
 
 Avant toute création, modification, remplacement, renommage, déplacement, packaging ou livraison d’un fichier dans un contexte soumis à SOLO Scripting, l’assistant doit effectuer un contrôle de conformité pré-flight explicite avec toutes les règles SOLO actuellement chargées et applicables.
 
@@ -1862,7 +1833,7 @@ Règle centrale : **aucun fichier soumis à SOLO Scripting ne doit être écrit 
 
 ------------------------------------------------------------------------
 
-## 29. AJOUT SOLO412 — MANDATORY ZIP DELIVERY GATE
+## 29. MANDATORY ZIP DELIVERY GATE
 
 Cette règle formalise le contrôle final obligatoire de livraison défini par la section `6.2`.
 
@@ -1881,19 +1852,19 @@ L’assistant ne doit jamais considérer comme conforme une réponse qui remplac
 
 La présence antérieure de liens individuels, de fichiers déjà créés dans le chat ou de fichiers déjà affichés ne change pas cette obligation.
 
-Cette règle fait partie du pre-flight de SOLO411 et doit être vérifiée à chaque nouvelle livraison. Elle prévaut sur toute ancienne exception autorisant une livraison directe d’un fichier unique.
+Cette règle fait partie du pre-flight §28 et doit être vérifiée à chaque nouvelle livraison. Elle prévaut sur toute ancienne exception autorisant une livraison directe d’un fichier unique.
 
 Règle centrale : **1 fichier ou plus = ZIP obligatoire contenant toutes les versions finales demandées.**
 
 ------------------------------------------------------------------------
 
-## 30. AJOUT SOLO413 — GATE BLOQUANT DE CONFORMITÉ CLI CANONIQUE
+## 30. GATE BLOQUANT DE CONFORMITÉ CLI CANONIQUE
 
 Cette section corrige l’ambiguïté entre la conservation d’une CLI existante et l’interface de contrôle canonique SOLO. Elle ne crée pas un standard CLI parallèle : elle clarifie la priorité et rend exécutables et bloquantes les exigences CLI déjà définies.
 
 ### 30.1 Actions de contrôle canoniques et alias réservés
 
-Pour tout script CLI durable soumis à SOLO, les options de contrôle suivantes sont canoniques lorsqu’elles sont applicables :
+Pour tout script CLI durable soumis à SOLO, les huit options de contrôle suivantes et leurs alias sont obligatoires, canoniques et immuables. Les actions non applicables suivent §10.3 :
 
 ```text
 --help       -h    afficher l’aide complète
@@ -1906,20 +1877,20 @@ Pour tout script CLI durable soumis à SOLO, les options de contrôle suivantes 
 --purge      -pu   purger uniquement les artefacts runtime gérés par le script lorsque applicable
 ```
 
-Ces alias courts sont des **alias de contrôle SOLO réservés** dès que l’option de contrôle correspondante est applicable.
+Ces alias courts sont des **alias de contrôle SOLO réservés et immuables**, même si l’action correspondante est non applicable. Aucune option métier ne peut se les approprier ; par exemple -pr reste exclusivement --prerequis, jamais --print.
 
-Une option métier ne doit jamais réutiliser un alias de contrôle réservé actif.
+Une option métier ne doit jamais réutiliser un alias de contrôle réservé.
 
-Exemples de collisions interdites lorsque l’option de contrôle correspondante est applicable :
+Exemples de collisions interdites sans exception :
 
 ```text
--i  = --interface     # interdit si -i est réservé par --install
+-i  = --interface     # interdit car -i est réservé par --install
 -s  = --station       # interdit car -s est réservé par --simulate
 -h  = --host          # interdit car -h est réservé par --help
 -pr = option métier   # interdit car -pr est réservé par --prerequis
 ```
 
-Les options métier conservent leur forme longue. Si un alias court historique entre en conflit, l’assistant doit préserver le comportement métier mais supprimer ou remapper uniquement l’alias court en conflit. Il ne doit pas inventer un nouvel alias court sauf s’il est non ambigu ou explicitement demandé.
+Les options métier conservent leur forme longue. Si un alias court historique entre en conflit, l’assistant doit préserver le comportement métier et proposer de supprimer ou remapper uniquement l’alias court en conflit ; obtenir l’accord explicite de l’utilisateur avant modification, sauf demande explicite déjà reçue couvrant ce changement. Il ne doit pas inventer un nouvel alias court sauf s’il est non ambigu ou explicitement demandé.
 
 ### 30.2 Priorité explicite sur les règles génériques de conservation
 
@@ -1937,7 +1908,7 @@ conservation générique de cet alias en conflit
 
 Cette exception est étroite. Elle n’autorise pas la suppression de fonctionnalités métier, de noms d’options longues, de comportements, de valeurs par défaut, de sorties, de validations ou d’options CLI non conflictuelles.
 
-Tout remappage d’alias provoqué par cette règle doit être documenté dans le changelog du script et dans son aide.
+Tout remappage d’alias provoqué par cette règle nécessite l’accord explicite préalable de l’utilisateur (ou sa demande explicite) et doit être documenté dans le changelog du script et dans son aide.
 
 ### 30.3 Invocation canonique des actions métier
 
@@ -2021,14 +1992,14 @@ L’exécution sans argument continue d’afficher uniquement l’aide et n’ex
 
 ### 30.6 Test bloquant de conformité parser/help avant livraison
 
-Avant de livrer tout script CLI durable, le pre-flight SOLO411 doit inclure un gate de conformité CLI.
+Avant de livrer tout script CLI durable, le pre-flight §28 doit inclure un gate de conformité CLI.
 
 La livraison est BLOQUÉE tant que chaque contrôle applicable n’est pas PASS :
 
 1. l’exécution sans argument affiche l’aide structurée et n’exécute aucune action métier ;
-2. chaque option longue canonique de contrôle applicable existe ;
-3. chaque alias court canonique réservé applicable existe et pointe vers la bonne option de contrôle ;
-4. aucune option métier ne réutilise un alias court SOLO réservé actif ;
+2. chacune des huit options longues canoniques de contrôle existe ;
+3. chacun des huit alias courts canoniques existe et pointe vers la bonne option de contrôle, même non applicable ;
+4. aucune option métier ne réutilise un alias court SOLO réservé ;
 5. chaque action métier affichée dans l’aide est acceptée par le parser ;
 6. chaque action métier acceptée par le parser est documentée dans l’aide ;
 7. les exemples d’exécution réelle utilisent `--exec --<action-metier>` et non des tokens d’action positionnels ;
@@ -2040,13 +2011,14 @@ La livraison est BLOQUÉE tant que chaque contrôle applicable n’est pas PASS 
 13. `--purge` existe lorsque le script possède des artefacts runtime jetables qu’il peut purger en sécurité ;
 14. `--stop` existe lorsque le script démarre une activité runtime persistante/en arrière-plan pouvant être arrêtée ;
 15. l’aide, le parser, les exemples, la documentation README/COMMANDS et les spécifications décrivent la même CLI ;
-16. tout remappage d’alias historique provoqué par les alias réservés SOLO est documenté.
+16. tout remappage d’alias historique provoqué par les alias réservés SOLO est préalablement autorisé et documenté ;
+17. toute action de contrôle non applicable est reconnue et documentée, affiche son état et ne produit aucun effet métier ou système.
 
 Si un seul contrôle échoue, l’assistant doit corriger le script avant livraison. Un simple test de syntaxe tel que `bash -n` ne constitue jamais une preuve suffisante de conformité CLI.
 
 ### 30.7 Rapport de conflit obligatoire lorsqu’un alias historique entre en collision
 
-Lorsqu’un script existant entre en conflit avec un alias SOLO réservé, l’assistant doit annoncer factuellement le conflit avant de le modifier.
+Lorsqu’un script existant entre en conflit avec un alias SOLO réservé, l’assistant doit annoncer factuellement le conflit et obtenir l’accord explicite avant modification, sauf demande explicite couvrant déjà cette correction.
 
 Format obligatoire :
 
@@ -2091,13 +2063,13 @@ Relire plusieurs fois les règles sans corriger une violation déjà identifiée
 
 Lorsque les règles injectées sont disponibles, les appliquer sans demander une nouvelle injection simplement parce que l’utilisateur mentionne « scripting », signale une violation ou poursuit la même tâche. Une nouvelle injection est réservée à une mise à jour explicite ou à un contenu nécessaire indisponible.
 
-### 30.10 Règle centrale SOLO413
+### 30.10 Règle centrale — conformité CLI
 
 **Pour les scripts CLI durables soumis à SOLO : les alias de contrôle sont réservés, les actions métier utilisent des options longues explicites, l’exécution réelle utilise `--exec --<action>`, la simulation utilise `--simulate --<action>`, la syntaxe d’action positionnelle est interdite sauf demande explicite, et la livraison est bloquée tant que la conformité parser/help/exemples n’est pas vérifiée.**
 
 ------------------------------------------------------------------------
 
-## 31. AJOUT SOLO414 — GATE ANTI-BOUCLE, ANTI-PATCH RÉACTIF ET CONTRAT DE TÂCHE ACTIF
+## 31. GATE ANTI-BOUCLE, ANTI-PATCH RÉACTIF ET CONTRAT DE TÂCHE ACTIF
 
 Cette section corrige un mode d’échec observé dans un chat de scripting durable : corrections locales successives, répétition de réponses devenues obsolètes, mélange de responsabilités entre actions métier, relecture inutile des règles déjà chargées et livraison d’une nouvelle version avant reconstruction complète de l’interface réelle.
 
@@ -2266,7 +2238,7 @@ Il ne doit pas répondre uniquement par :
 
 Une explication courte peut accompagner le livrable, mais elle ne doit pas remplacer l’action demandée.
 
-### 31.9 Relecture des règles : référence à SOLO413 §30.9
+### 31.9 Relecture des règles : référence à Scripting §30.9
 
 Le signalement d’une non-conformité n’est pas une demande implicite de reload.
 
@@ -2315,38 +2287,38 @@ Lorsqu’un utilisateur dit explicitement qu’une version ne respecte pas SOLO,
 
 Si un seul contrôle est FAIL, l’assistant ne doit pas présenter la version comme conforme.
 
-### 31.12 Règle centrale SOLO414
+### 31.12 Règle centrale — anti-boucle
 
 **Après une correction utilisateur structurelle, l’assistant arrête les patchs locaux, reconstruit le contrat complet, sépare strictement les responsabilités métier, vérifie la parité fonctionnelle, applique les règles déjà chargées sans relecture inutile, ne répète jamais une réponse devenue obsolète et respecte exactement le périmètre de livraison demandé dans le tour courant.**
 
 
 ------------------------------------------------------------------------
 
-## 24. AJOUT SOLO423 — INJECTION DIRECTE (MÉCANISME ACTUALISÉ SCRIPT430)
+## 24. INJECTION DIRECTE
 
-Le mécanisme d’activation ou de remplacement de Scripting est exclusivement l’injection explicite en texte brut conformément à 0.0 et 23. Les vérifications techniques de dépôt et de révision restent possibles à des fins d’audit READ ONLY, sans activation.
+Le mécanisme d’activation ou de remplacement de Scripting est exclusivement l’injection explicite en texte brut conformément à 0.8 et 23. Les vérifications techniques de dépôt et de révision restent possibles à des fins d’audit READ ONLY, sans activation.
 
 ---
 
-## 25. AJOUT SOLO425 — CORRECTION DE COHÉRENCE DE VERSION
+## 25. CORRECTION DE COHÉRENCE DE VERSION
 
-Cette version corrige les métadonnées internes héritées de SCRIPT423. Le nom canonique, la version actuelle et le fichier actif doivent toujours désigner la même version. La correction historique des métadonnées est conservée ; le mécanisme actif de contextualisation est désormais l’injection directe définie en 0.0 et 23.
+Cette version corrige les métadonnées internes héritées de SCRIPT423. Le nom canonique, la version actuelle et le fichier actif doivent toujours désigner la même version. La correction historique des métadonnées est conservée ; le mécanisme actif de contextualisation est désormais l’injection directe définie en 0.8 et 23.
 
 
-## 32. AJOUT SOLO430 — SPÉCIFICATIONS SHORT / DÉTAILLÉES AVANT GO
+## 32. SPÉCIFICATIONS SHORT / DÉTAILLÉES AVANT GO
 
 **Spécifications avant GO — deux niveaux de détail.**
 
 32.1. Une demande de spécifications, de specs ou de liste des changements à réaliser désigne l'inventaire des modifications demandées avant leur exécution. Distinguer une demande de vérification ou d'information d'une autorisation de modification ; ne jamais ajouter un changement non demandé.
 
-32.2. À la demande « specs résumées », « résumé des specs », « short specs » ou équivalent, présenter uniquement les ajouts, modifications et suppressions prévus, en liste hiérarchique numérotée, concise et lisible. Regrouper les changements par famille ou composant ; exclure les éléments inchangés et les détails d'implémentation non nécessaires à la validation. Ne pas supprimer un changement distinct par excès de condensation.
+32.2. SPECS SHORT : appliquer 0.92.2, regrouper les changements par composant, exclure les détails non nécessaires à la validation sans omettre de changement distinct.
 
-32.3. À la demande de specs détaillées ou de spécifications complètes, fournir les exigences exhaustives, dépendances, périmètres, versions et critères de contrôle pertinents. Dans les deux formats, tous les points et sous-points distincts sont numérotés à chaque niveau, sans bullet non numéroté ; conserver les références déjà établies. La demande « numbered » impose cette hiérarchie sans présumer un niveau de détail contraire au format demandé.
+32.3. SPECS LONG : appliquer 0.92.3 et 0.92.4, fournir les exigences exhaustives, dépendances, périmètres, versions et critères de contrôle pertinents. « numbered » impose la hiérarchie sans présumer un niveau de détail contraire.
 
 32.4. Respecter les corrections de périmètre et les versions explicitement demandées ; ne pas assimiler une discussion à un GO. Lorsque le travail est soumis à validation préalable, attendre le GO explicite avant toute implémentation ; ne pas redemander un GO déjà donné pour ce périmètre.
 
-## 33. AJOUT SOLO430 — CONVENTIONS DOCUMENTAIRES CTX ET SCRIPTING
+## 33. CONVENTIONS DOCUMENTAIRES CTX ET SCRIPTING
 
-33.1. Les conventions générales de création bureautique (PDF, Word, Excel et autres formats) relèvent de CTX, sans nécessité d’activer Scripting. Scripting conserve ses règles de documentation technique, Markdown et livrables liés au code.
+33.1. Les conventions générales de création bureautique (PDF, Word, Excel et autres formats), ainsi que celles des documents Markdown et TXT standalone (CTX §28.5 et §28.6), relèvent de CTX, sans nécessité d’activer Scripting. Scripting conserve ses règles de documentation technique, Markdown techniques, documents de dépôt et livrables liés au code. Les prescriptions historiques des sections 13.5 et 15.1 à 15.4 restent applicables dans leur périmètre.
 
 33.2. Les prescriptions existantes, notamment PDF et DOCX, sont conservées. Les redondances sont autorisées ; les conventions documentaires générales CTX priment en cas de divergence, et les exigences techniques compatibles de Scripting restent applicables. Aucune déduplication n’est imposée.

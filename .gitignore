@@ -63,3 +63,4 @@ secrets/
 .secrets/
 .private/
 *RULES_PRIVATE*
+/.bug_reporting/
