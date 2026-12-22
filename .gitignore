@@ -1,0 +1,98 @@
+.other/
+.exports/
+.old/
+.private/
+.zip/
+_RULES_PRIVATE_*
+
+.tmp/
+.export/
+
+# PROJECT SPECIFIC
+uploads
+*.pid
+__pycache__
+*.log
+*.db
+creation_log
+*-swp
+*.tmp
+*.bak
+# ========================================
+# Template: shell
+# Added: 2026-02-04 22:19:59
+logs/
+output/
+infos/
+result/
+results/
+*.tar.gz
+*.rar
+certs/
+secrets/
+.secrets
+.zip/
+_RULES_PRIVATE_*
+.old/
+.private/
+
+# PERMANENT SOLO REPOSITORY BASELINE
+.tmp/
+.log/
+.logs/
+.zip/
+.tracking_data/
+.report/
+.reports/
+.webactivity_reports/
+.exported_activity/
+.result/
+.results/
+logs/
+output/
+.output/
+infos/
+.info/
+uploads/
+creation_log/
+certs/
+secrets/
+.secrets/
+.private/
+*RULES_PRIVATE*
+/.bug_reporting/
+
+# SOLO canonical local exclusions (OP162)
+/.private/
+/.release/
+/.bug_reporting/
+/.old/
+/.zip/
+/.export/
+/.exports/
+/.TODO.md
+/.todo.md
+/.docs/
+# Identity-bearing corpus reserved for local use until separate publication consent
+/main_rules/_RULES_SOLO*_CONTEXTUALISATION.md
+/sub_rules/_RULES_SOLO*_CONTEXTUALISATION_MODE_DOCUMENT_CREATION_PDF_DOCX_MD.md
+/SOLOLAST/_RULES_SOLOLAST_CONTEXTUALISATION.md
+/SOLOLAST/_RULES_SOLOLAST_CONTEXTUALISATION_MODE_001_DOCUMENT_CREATION_PDF_DOCX_MD.md
+
+# SOLO canonical local exclusions (OP163) — additive only
+/SOLO_rules_private/
+/SOLO_rules_main/_RULES_SOLO*_CONTEXTUALISATION.md
+/SOLO_rules_sub/_RULES_SOLO*_CONTEXTUALISATION_MODE_DOCUMENT_CREATION_PDF_DOCX_MD.md
+
+# OP166 — exclusions complémentaires, test local ETNIC
+/.TODO_*.md
+/SOLO_rules_sub/*ETNIC_DOCUMENT_CREATION_PDF_DOCX_MD.md
+/SOLO_rules_sub/docs/*ETNIC_DOCUMENT_CREATION_PDF_DOCX_MD.md
+/SOLOLAST/*ETNIC_DOCUMENT_CREATION_PDF_DOCX_MD.md
+!/SOLO_rules_sub/_RULES_SOLO269_CONTEXTUALISATION_MODE_ETNIC_DOCUMENT_CREATION_PDF_DOCX_MD.md.zip
+!/SOLOLAST/_RULES_SOLOLAST_CONTEXTUALISATION_MODE_003_ETNIC_DOCUMENT_CREATION_PDF_DOCX_MD.md.zip
+!/SOLO_rules_sub/docs/README_SOLO269_CONTEXTUALISATION_MODE_ETNIC_DOCUMENT_CREATION_PDF_DOCX_MD.md.zip
+!/SOLO_rules_sub/docs/CHANGELOG_SOLO_CONTEXTUALISATION_MODE_ETNIC_DOCUMENT_CREATION_PDF_DOCX_MD.md.zip
+
+# README global publie en Markdown uniquement
+/README.md.zip
